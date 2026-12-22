@@ -196,7 +196,7 @@ const RESULTS = {
   "linkedin-sumbreak": linkedin("Sumbreak"),
   magnitudle: high(match("^Score:\\s*(\\d{1,3})\\s*/\\s*500", "$1/500"), "points"),
   krillion: high(match("^Krillion (?:⟲ )?#\\d+ 🦐\\s+(\\d[\\d,]*)(?![\\d,/])"), "points"),
-  noillirk: high(match("^Noillirk #[\\d,]+ · 🧍\\s*([\\d,]+)/([\\d,]+)", "$1/$2"), "points"),
+  noillirk: high(match("^(?:Noillirk|Crowdict) #[\\d,]+ · (?:🧍\\s*)?([\\d,]+)/([\\d,]+)", "$1/$2"), "points"),
   // Hard mode is a different puzzle, so only the normal one is read.
   filmlink: low(match("^FilmLink 🎬[\\s\\S]*?^(\\d+) links? ·"), "links"),
   framed: squares("^Framed #\\d+\\s*\\n\\s*🎥([^\\n]*)"),

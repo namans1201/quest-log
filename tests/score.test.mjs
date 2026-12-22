@@ -108,3 +108,15 @@ test("parseScoreParts", () => {
     ["12/16/2026", null], ["1:99", null], ["abc", null], ["", null], [undefined, null],
   ]) assert.deepEqual(parseScoreParts("x", input), expected, String(input));
 });
+
+test("Noillirk's results are still read after its move to the name Crowdict", () => {
+  for (const [text, n, score] of [
+    ["Noillirk #62 · 🧍612/1,000\n🟢🟢🟡", 62, "612/1,000"],
+    ["Crowdict #69 · 1,612/2,500\n🟢🟢🟡", 69, "1,612/2,500"],
+    ["Crowdict #69 · Krillion-style · ★ 900/2,500", 69, undefined], // the "Rare" mode is a different contest
+  ]) {
+    const got = parseShare(text);
+    assert.deepEqual([got?.game.id, got?.puzzleNumber, got?.score], ["noillirk", n, score]);
+  }
+  assert.equal(puzzleNumber(gameById.get("noillirk"), "2026-12-22"), 69);
+});

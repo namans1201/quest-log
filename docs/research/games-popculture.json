@@ -62,7 +62,7 @@
   {
     "id": "noillirk",
     "name": "Noillirk (moving to Crowdict)",
-    "url": "https://noillirk.com",
+    "url": "https://crowdict.com",
     "publisher": "Crowdict (noillirk.com says it 'moves to crowdict.com by Dec 31'). Has an iPhone app.",
     "category": "misc",
     "description": "Reverse Krillion ('krillion' spelled backwards): ten prompts, 30 seconds each, and you score by guessing the MOST common answer, Family-Feud style.",
@@ -84,7 +84,7 @@
     },
     "share": {
       "example": "Noillirk #62 · 🧍612/1,000\n🟢🟢🟡🟠🟢⚪🟢🟡🟢🟢\nCrowd whisperer · beat Sam 612–540\nnoillirk.com/c/k7Qm2x9A",
-      "headerRegex": "^Noillirk #([\\d,]+)"
+      "headerRegex": "^(?:Noillirk|Crowdict) #([\\d,]+)"
     },
     "embeddable": true,
     "sources": [

@@ -683,7 +683,7 @@ export const GAMES: Game[] = [
   {
     "id": "noillirk",
     "name": "Noillirk",
-    "url": "https://noillirk.com",
+    "url": "https://crowdict.com",
     "publisher": "Crowdict",
     "category": "trivia",
     "icon": "🦀",
@@ -697,12 +697,12 @@ export const GAMES: Game[] = [
       "epoch": "2026-10-15",
       "epochNumber": 1
     },
-    "shareRegex": "^Noillirk #([\\d,]+)",
+    "shareRegex": "^(?:Noillirk|Crowdict) #([\\d,]+)",
     "starter": true,
     "better": "high",
     "result": {
       "type": "match",
-      "pattern": "^Noillirk #[\\d,]+ · 🧍\\s*([\\d,]+)/([\\d,]+)",
+      "pattern": "^(?:Noillirk|Crowdict) #[\\d,]+ · (?:🧍\\s*)?([\\d,]+)/([\\d,]+)",
       "score": "$1/$2"
     },
     "unit": "points",
