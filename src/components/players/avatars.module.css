@@ -1,0 +1,1081 @@
+/* Animated mini-scenes for the player characters (see AvatarStage.tsx).
+   Everything moves with translate/scale/opacity keyframes only, and sprite frames play as a stepped filmstrip.
+   Layers, outermost first:  .actor (path + turn-around)  >  .move (idle bob / pulse / dive)  >  .hype (hover show)  >  svg.
+   Staying separate means switching to .active never restarts the path, so nothing teleports.
+   Vertical motion is written in art pixels (var(--pxn) * 1px), so it stays on the sprite's pixel grid. */
+
+/* ── stage + geometry ──────────────────────────────────────────── */
+.stage {
+  --r: max(0px, calc(50cqw - var(--sw) / 2 - 5px)); /* how far the actor may roam from the centre */
+  --cy: calc((100% - var(--sand)) / 2); /* vertical centre of the actor */
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  contain: paint;
+  isolation: isolate;
+  background: #85ced1;
+}
+/* the window frame: dark pixel border above everything, so a coloured card never swallows the scene */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  border: 3px solid #0e2a33;
+  pointer-events: none;
+}
+.card {
+  height: 120px;
+  --sand: 18px;
+  --surf: 52px;
+}
+.sm {
+  height: 72px;
+  --sand: 12px;
+  --surf: 30px;
+}
+
+.stage i,
+.stage b {
+  display: block;
+  font-style: normal;
+}
+
+/* ── backdrop layers ───────────────────────────────────────────── */
+.water,
+.skyBg,
+.front,
+.sand,
+.plankton {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.water {
+  top: 0;
+  bottom: 0;
+}
+.sea .water {
+  background: linear-gradient(#cbeeef 0 20%, #afe0e2 20% 45%, #92d4d7 45% 70%, #7bc8cc 70%);
+}
+.deep .water {
+  background: linear-gradient(#3b9aa1 0 16%, #28787f 16% 42%, #1d5c63 42% 68%, #154149 68% 86%, #0e2a33 86%);
+}
+.sky .water,
+.arctic .water {
+  top: var(--surf);
+}
+.sky .water {
+  background: linear-gradient(#58b5ba 0 16%, #3fa3a8 16% 46%, #2f8a90 46% 74%, #25747b 74%);
+}
+.arctic .water {
+  background: linear-gradient(#3b78c8 0 16%, #2c61a8 16% 46%, #214e8c 46% 74%, #1a3f74 74%);
+}
+/* contrasting water for characters whose colour matches their own scene (see clashesWithWater) */
+.alt.sea .water {
+  background: linear-gradient(#2b7f87 0 20%, #236a72 20% 45%, #1b565d 45% 70%, #154149 70%);
+}
+.alt.deep .water {
+  background: linear-gradient(#cbeeef 0 20%, #afe0e2 20% 45%, #92d4d7 45% 70%, #7bc8cc 70%);
+}
+.alt.sky .water {
+  background: linear-gradient(#2b4f8f 0 16%, #234279 16% 46%, #1c3763 46% 74%, #162c50 74%);
+}
+.alt.arctic .water {
+  background: linear-gradient(#cfe9fb 0 16%, #b3dbf5 16% 46%, #9acbee 46% 74%, #84bbe6 74%);
+}
+.skyBg {
+  top: 0;
+  height: calc(var(--surf) + 4px);
+}
+.sky .skyBg {
+  background: linear-gradient(#d4eef0 0 34%, #e3f5f6 34% 68%, #f1fbfb 68%);
+}
+.arctic .skyBg {
+  background: linear-gradient(#b4dcf4 0 34%, #cbe9f8 34% 68%, #e2f4fc 68%);
+}
+/* semi-transparent water in FRONT of the character, so submerged parts look underwater */
+.front {
+  top: var(--surf);
+  bottom: 0;
+}
+.sky .front {
+  background: rgba(47, 138, 144, 0.26);
+  border-top: 2px solid rgba(255, 255, 255, 0.55);
+}
+.arctic .front {
+  background: rgba(26, 63, 116, 0.12);
+  border-top: 2px solid rgba(255, 255, 255, 0.55);
+}
+.crest {
+  position: absolute;
+  left: -12px;
+  right: -12px;
+  top: 0;
+  height: 6px;
+  background:
+    repeating-linear-gradient(90deg, #fff 0 6px, transparent 6px 12px) 0 0 / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 3px, rgba(255, 255, 255, 0.55) 3px 9px, transparent 9px 12px) 0 3px / 100% 3px
+      no-repeat;
+  animation: crest 2.4s steps(3) infinite;
+}
+@keyframes crest {
+  to {
+    transform: translateX(12px);
+  }
+}
+
+.sand {
+  bottom: 0;
+  height: var(--sand);
+  background-image:
+    linear-gradient(90deg, transparent 0 7px, #d9bc84 7px 10px, transparent 10px),
+    linear-gradient(90deg, transparent 0 15px, #d9bc84 15px 17px, transparent 17px),
+    linear-gradient(#e0c48c 0 3px, #fff4de 3px);
+  background-size:
+    29px 3px,
+    37px 3px,
+    100% 100%;
+  background-position:
+    0 7px,
+    9px 12px,
+    0 0;
+  background-repeat: repeat-x, repeat-x, no-repeat;
+}
+
+.sun {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  width: 4px;
+  height: 4px;
+  background: #ffd166;
+  box-shadow:
+    4px 0 #ffd166,
+    -4px 4px #ffd166,
+    0 4px #ffd166,
+    4px 4px #ffd166,
+    8px 4px #ffd166,
+    -4px 8px #ffd166,
+    0 8px #ffd166,
+    4px 8px #ffd166,
+    8px 8px #ffd166,
+    0 12px #ffd166,
+    4px 12px #ffd166;
+}
+.cloud {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  box-shadow:
+    4px 0 #fff,
+    -4px 4px #fff,
+    0 4px #fff,
+    4px 4px #fff,
+    8px 4px #fff,
+    12px 4px #fff,
+    16px 4px #fff,
+    -8px 8px #fff,
+    -4px 8px #fff,
+    0 8px #fff,
+    4px 8px #fff,
+    8px 8px #fff,
+    12px 8px #fff,
+    16px 8px #fff,
+    20px 8px #fff;
+  animation: cloudDrift 26s steps(26) infinite alternate;
+  animation-delay: calc(var(--ph) * -1);
+}
+.cloudA {
+  top: 8px;
+  left: 18%;
+}
+.cloudB {
+  top: 26px;
+  left: 62%;
+  transform: scale(0.75);
+  animation-duration: 34s;
+  animation-direction: alternate-reverse;
+}
+@keyframes cloudDrift {
+  from {
+    translate: -6px 0;
+  }
+  to {
+    translate: 14px 0;
+  }
+}
+.ice {
+  position: absolute;
+  right: 8%;
+  top: calc(var(--surf) - 22px);
+  width: 36px;
+  height: 28px;
+  background: linear-gradient(#fff 0 50%, #cdebf7 50% 70%, #9fd0ee 70%);
+  clip-path: polygon(0 100%, 0 70%, 16% 70%, 16% 36%, 36% 36%, 36% 8%, 62% 8%, 62% 42%, 82% 42%, 82% 64%, 100% 64%, 100% 100%);
+}
+.plankton {
+  top: 0;
+  bottom: 0;
+}
+.plankton::before,
+.plankton::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 3px;
+  background: #b9e4e5;
+  box-shadow:
+    9cqw 14px #b9e4e5,
+    31cqw 34px #fff,
+    52cqw 20px #b9e4e5,
+    74cqw 46px #fff,
+    90cqw 18px #b9e4e5,
+    20cqw 70px #fff;
+  animation: twinkle 2.6s steps(1) infinite;
+}
+.plankton::after {
+  transform: translate(11cqw, 26px);
+  animation-delay: -1.3s;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.weed {
+  position: absolute;
+  bottom: calc(var(--sand) - 3px);
+  width: 4px;
+  height: 4px;
+  background: #3e9a5c;
+  box-shadow:
+    0 -4px #5bc27a,
+    4px -8px #3e9a5c,
+    4px -12px #5bc27a,
+    0 -16px #3e9a5c,
+    0 -20px #5bc27a,
+    4px -24px #3e9a5c;
+  animation: sway 2.8s steps(2) infinite alternate;
+  animation-delay: calc(var(--ph) * -1);
+}
+.weedL {
+  left: 5%;
+}
+.weedR {
+  right: 6%;
+  height: 4px;
+  box-shadow:
+    0 -4px #5bc27a,
+    -4px -8px #3e9a5c,
+    -4px -12px #5bc27a,
+    0 -16px #3e9a5c;
+  animation-duration: 3.4s;
+}
+@keyframes sway {
+  to {
+    translate: 4px 0;
+  }
+}
+.sm .weed,
+.sm .ice,
+.sm .cloudB {
+  display: none;
+}
+
+/* ── bubbles ───────────────────────────────────────────────────── */
+.bubs {
+  position: absolute;
+  pointer-events: none;
+}
+.bubs i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  box-sizing: border-box;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.28);
+  opacity: 0;
+  animation: rise var(--bt, 4.6s) steps(24) infinite;
+  animation-delay: calc(var(--ph) * -1 + var(--dl, 0s));
+}
+.bubs .more {
+  display: none;
+}
+.active .bubs .more {
+  display: block;
+}
+.active .bubs i {
+  animation-duration: calc(var(--bt, 4.6s) * 0.55);
+}
+@keyframes rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx, 4px), calc(var(--rise, 56px) * -1));
+    opacity: 0;
+  }
+}
+.worldBubs {
+  left: 0;
+  right: 0;
+  bottom: calc(var(--sand) + 2px);
+  height: 0;
+  --rise: 78px;
+}
+.worldBubs i:nth-child(1) {
+  left: 11%;
+  --bt: 5.4s;
+  --dl: -1.2s;
+  --dx: 6px;
+  width: 4px;
+  height: 4px;
+}
+.worldBubs i:nth-child(2) {
+  left: 83%;
+  --bt: 6.6s;
+  --dl: -3.6s;
+  --dx: -6px;
+}
+.worldBubs i:nth-child(3) {
+  left: 47%;
+  --bt: 7.4s;
+  --dl: -5s;
+  --dx: 4px;
+  width: 4px;
+  height: 4px;
+}
+.worldBubs i:nth-child(4) {
+  left: 26%;
+  --bt: 6s;
+  --dl: -2.2s;
+  --dx: -4px;
+}
+.worldBubs i:nth-child(5) {
+  left: 67%;
+  --bt: 5.8s;
+  --dl: -4.4s;
+  --dx: 5px;
+  width: 4px;
+  height: 4px;
+}
+.sm .worldBubs {
+  --rise: 46px;
+}
+
+/* bubbles that ride along with a character: anchored in art pixels of each sprite */
+.snk,
+.mouth {
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  --rise: 40px;
+}
+.snk i,
+.mouth i {
+  top: -4px;
+}
+.snk i:nth-child(1),
+.mouth i:nth-child(1) {
+  left: 0;
+  --bt: 2.6s;
+  --dl: 0s;
+  --dx: 4px;
+}
+.snk i:nth-child(2),
+.mouth i:nth-child(2) {
+  left: 3px;
+  --bt: 2.6s;
+  --dl: -0.9s;
+  --dx: -3px;
+  width: 4px;
+  height: 4px;
+}
+.snk i:nth-child(3),
+.mouth i:nth-child(3) {
+  left: 1px;
+  --bt: 2.6s;
+  --dl: -1.8s;
+  --dx: 5px;
+}
+.snk i:nth-child(4),
+.mouth i:nth-child(4) {
+  left: 4px;
+  --bt: 2.6s;
+  --dl: -0.45s;
+  --dx: -4px;
+  width: 4px;
+  height: 4px;
+}
+.diver .snk {
+  left: calc(var(--px) * 15.5);
+  top: calc(var(--px) * 1);
+}
+.fish .mouth {
+  left: calc(var(--px) * 18);
+  top: calc(var(--px) * 8.5);
+}
+.turtle .mouth {
+  left: calc(var(--px) * 21);
+  top: calc(var(--px) * 10.5);
+}
+.puffer .mouth {
+  left: calc(var(--px) * 18.5);
+  top: calc(var(--px) * 12);
+}
+
+/* ── shared actor plumbing ─────────────────────────────────────── */
+.actor {
+  position: absolute;
+  left: calc(50% - var(--sw) / 2);
+  top: calc(var(--cy) - var(--sh) / 2);
+  width: var(--sw);
+  height: var(--sh);
+  will-change: translate, scale;
+}
+.move,
+.hype {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.sprite {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  overflow: hidden;
+}
+
+/* the sprite filmstrip: one stepped slide across all pre-laid frames */
+.strip {
+  animation: strip calc(var(--n) * var(--ms)) steps(var(--n)) infinite;
+}
+.active .strip {
+  animation-duration: calc(var(--n) * var(--ms) / 2.2);
+}
+@keyframes strip {
+  to {
+    transform: translateX(var(--end));
+  }
+}
+
+/* ── paths (on .actor) ─────────────────────────────────────────── */
+/* swimmers: out and back along the window, pausing at each end to turn around */
+@keyframes lap {
+  0%,
+  6% {
+    translate: calc(var(--r) * -1) 0;
+  }
+  44%,
+  56% {
+    translate: var(--r) 0;
+  }
+  94%,
+  100% {
+    translate: calc(var(--r) * -1) 0;
+  }
+}
+/* the turn: squash through the middle (stepped, so it stays crisp) while the swimmer rests at an end */
+@keyframes turn {
+  0% {
+    scale: 1 1;
+  }
+  46% {
+    scale: 0.4 1;
+  }
+  49% {
+    scale: -0.4 1;
+  }
+  52% {
+    scale: -1 1;
+  }
+  96% {
+    scale: -0.4 1;
+  }
+  98.5% {
+    scale: 0.4 1;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+.diver .actor,
+.fish .actor,
+.turtle .actor,
+.puffer .actor,
+.narwhal .actor,
+.whale .actor,
+.shark .actor {
+  animation:
+    lap var(--T) ease-in-out infinite,
+    turn var(--T) step-end infinite;
+}
+/* drifters: sway back and forth without turning */
+@keyframes drift {
+  from {
+    translate: calc(var(--r) * -1 * var(--reach, 0.8)) 0;
+  }
+  to {
+    translate: calc(var(--r) * var(--reach, 0.8)) 0;
+  }
+}
+.octo .actor,
+.jelly .actor,
+.seahorse .actor {
+  animation: drift var(--T) ease-in-out infinite alternate;
+}
+/* crawlers: shuffle in short stepped dashes, with a rest at each end */
+@keyframes crawl {
+  0% {
+    translate: calc(var(--r) * -1) 0;
+    animation-timing-function: steps(var(--st, 18));
+  }
+  40% {
+    translate: var(--r) 0;
+  }
+  50% {
+    translate: var(--r) 0;
+    animation-timing-function: steps(var(--st, 18));
+  }
+  90% {
+    translate: calc(var(--r) * -1) 0;
+  }
+  100% {
+    translate: calc(var(--r) * -1) 0;
+  }
+}
+.crab .actor,
+.star .actor {
+  animation: crawl var(--T) infinite;
+}
+
+/* ── idle motion (on .move), in art pixels ─────────────────────── */
+@keyframes bob {
+  from {
+    translate: 0 calc(var(--pxn) * -1px);
+  }
+  to {
+    translate: 0 calc(var(--pxn) * 1px);
+  }
+}
+@keyframes wave {
+  from {
+    translate: 0 calc(var(--pxn) * -2px);
+  }
+  to {
+    translate: 0 calc(var(--pxn) * 2px);
+  }
+}
+@keyframes rattle {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 calc(var(--pxn) * -1px);
+  }
+}
+
+/* ── hover show (on .hype): layered so it never disturbs the path ─ */
+@keyframes wiggle {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: calc(var(--pxn) * -1px) calc(var(--pxn) * -1px);
+  }
+  50% {
+    translate: 0 calc(var(--pxn) * -2px);
+  }
+  75% {
+    translate: calc(var(--pxn) * 1px) calc(var(--pxn) * -1px);
+  }
+}
+@keyframes hop {
+  0%,
+  100% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  35% {
+    translate: 0 calc(var(--pxn) * -5px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  70% {
+    translate: 0 0;
+  }
+}
+@keyframes breach {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  40%,
+  60% {
+    translate: 0 calc(var(--pxn) * -4px);
+  }
+}
+.active .hype {
+  animation: wiggle 0.8s step-end infinite;
+}
+.active.crab .hype,
+.active.octo .hype,
+.active.star .hype {
+  animation: hop 0.7s infinite;
+}
+.active.whale .hype,
+.active.narwhal .hype {
+  animation: breach 1.8s ease-in-out infinite;
+}
+
+/* ── DIVER: swims across, scissor-kicking, bubbles from the snorkel ── */
+.diver {
+  --T: 10s;
+}
+.diver .move {
+  animation: bob 3s ease-in-out infinite alternate;
+}
+
+/* ── CRAB: scuttles sideways along the sand, claws snapping ─────── */
+.crab {
+  --T: 9s;
+  --st: 20;
+  --cy: calc(100% - var(--sand) + 5px - var(--sh) / 2);
+}
+.crab .move {
+  animation: rattle 0.36s step-end infinite;
+}
+
+/* ── FISH: swims across on a gentle wave, turns, trails bubbles ─── */
+.fish {
+  --T: 8s;
+}
+.fish .move {
+  animation: wave 2.4s ease-in-out infinite alternate;
+}
+
+/* ── OCTOPUS: drifts while its legs ripple, jets up and squirts ink ─ */
+.octo {
+  --T: 9s;
+  --reach: 0.9;
+  --cy: calc(100% - var(--sand) + 4px - var(--sh) / 2);
+}
+.octo .move {
+  animation: octoJet 5s ease-in-out infinite;
+}
+@keyframes octoJet {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  12% {
+    translate: 0 calc(var(--pxn) * 1px);
+  }
+  30% {
+    translate: 0 calc(var(--pxn) * -5px);
+  }
+  70% {
+    translate: 0 calc(var(--pxn) * -2px);
+  }
+}
+.ink {
+  position: absolute;
+  left: calc(var(--px) * 1);
+  top: calc(var(--px) * 9);
+  width: 4px;
+  height: 4px;
+  background: #2a1f4d;
+  box-shadow:
+    4px 0 #2a1f4d,
+    -4px 4px #2a1f4d,
+    0 4px #2a1f4d,
+    4px 4px #2a1f4d,
+    8px 4px #2a1f4d,
+    0 8px #2a1f4d,
+    4px 8px #2a1f4d,
+    -4px 8px #2a1f4d;
+  opacity: 0;
+  animation: inkPuff 5s steps(5) infinite;
+}
+@keyframes inkPuff {
+  0%,
+  12% {
+    opacity: 0;
+    transform: translate(8px, -4px) scale(0.3);
+  }
+  14% {
+    opacity: 0.95;
+  }
+  38%,
+  100% {
+    opacity: 0;
+    transform: translate(-14px, 10px) scale(1.6);
+  }
+}
+
+/* ── TURTLE: slow, steady paddle across ────────────────────────── */
+.turtle {
+  --T: 18s;
+}
+.turtle .move {
+  animation: bob 4s ease-in-out infinite alternate;
+}
+
+/* ── JELLYFISH: pulses upward, then sinks, drifting sideways ───── */
+.jelly {
+  --T: 14s;
+  --reach: 0.6;
+}
+.jelly .move {
+  animation: pulse calc(var(--n) * var(--ms)) infinite;
+}
+.active.jelly .move {
+  animation-duration: calc(var(--n) * var(--ms) / 2.2);
+}
+@keyframes pulse {
+  0%,
+  12.5% {
+    translate: 0 calc(var(--pxn) * 4px);
+    animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1);
+  }
+  37.5% {
+    translate: 0 calc(var(--pxn) * -3px);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    translate: 0 calc(var(--pxn) * 4px);
+  }
+}
+
+/* ── SEAHORSE: upright, bobbing in short steps as its tail curls ── */
+.seahorse {
+  --T: 10s;
+  --reach: 0.75;
+}
+.seahorse .move {
+  animation: bob 2.6s steps(3) infinite alternate;
+}
+
+/* ── SHARK: loops through the water, fin cutting the surface ───── */
+.shark {
+  --T: 11s;
+  --cy: calc(var(--surf) + var(--px) * 3.2);
+}
+.shark .move {
+  animation: circle var(--T) ease-in-out infinite;
+}
+@keyframes circle {
+  0%,
+  50%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 0 calc(var(--pxn) * 4px);
+  }
+  75% {
+    translate: 0 calc(var(--pxn) * -1px);
+  }
+}
+.wake {
+  position: absolute;
+  left: calc(var(--px) * 3);
+  top: calc(var(--surf) - var(--cy) + var(--sh) / 2 - 1px);
+  width: calc(var(--px) * 18);
+  height: 3px;
+  background: repeating-linear-gradient(90deg, #fff 0 4px, transparent 4px 8px);
+  opacity: 0.9;
+  animation: wakeSlide 1s steps(2) infinite;
+}
+@keyframes wakeSlide {
+  to {
+    transform: translateX(-8px);
+  }
+}
+
+/* ── WHALE: cruises, surfaces and spouts ───────────────────────── */
+.whale {
+  --T: 22s;
+  --cy: calc(var(--surf) + var(--px) * 4);
+}
+.whale .move {
+  animation: surface 8s ease-in-out infinite;
+}
+@keyframes surface {
+  0%,
+  100% {
+    translate: 0 calc(var(--pxn) * 7px);
+  }
+  22%,
+  68% {
+    translate: 0 0;
+  }
+}
+.spout {
+  position: absolute;
+  left: calc(var(--px) * 13);
+  top: calc(var(--px) * 5);
+  width: 0;
+  height: 0;
+}
+.jet {
+  position: absolute;
+  left: -2px;
+  bottom: 0;
+  width: 4px;
+  height: calc(var(--px) * 6);
+  background: linear-gradient(90deg, #cfeef0 0 1px, #fff 1px 3px, #cfeef0 3px);
+  transform-origin: 50% 100%;
+  transform: scaleY(0);
+  animation: jet 8s steps(5) infinite;
+}
+.spout b {
+  position: absolute;
+  left: -2px;
+  bottom: calc(var(--px) * 5);
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  opacity: 0;
+  animation: spray 8s infinite;
+}
+.spout b:nth-of-type(1) {
+  --dx: -16px;
+}
+.spout b:nth-of-type(2) {
+  --dx: 16px;
+  animation-delay: 0.12s;
+}
+@keyframes jet {
+  0%,
+  28% {
+    transform: scaleY(0);
+  }
+  38%,
+  54% {
+    transform: scaleY(1);
+  }
+  62%,
+  100% {
+    transform: scaleY(0);
+  }
+}
+@keyframes spray {
+  0%,
+  32% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  36% {
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  48% {
+    transform: translate(var(--dx), -10px);
+    animation-timing-function: ease-in;
+  }
+  62% {
+    opacity: 1;
+    transform: translate(calc(var(--dx) * 1.7), 12px);
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * 1.7), 14px);
+  }
+}
+
+/* ── PUFFERFISH: cruises, puffing up and deflating (frames) ────── */
+.puffer {
+  --T: 13s;
+}
+.puffer .move {
+  animation: bob 2.4s ease-in-out infinite alternate;
+}
+
+/* ── STARFISH: crawls across the sand, spins, twinkles ─────────── */
+.star {
+  --T: 16s;
+  --st: 14;
+  --cy: calc(100% - var(--sand) + 4px - var(--sh) / 2);
+}
+.star .move {
+  animation: spin 8s step-end infinite;
+}
+.active.star .move {
+  animation-duration: 1.8s;
+}
+@keyframes spin {
+  0%,
+  70% {
+    scale: 1 1;
+  }
+  76% {
+    scale: 0.55 1;
+  }
+  82% {
+    scale: 0.1 1;
+  }
+  88% {
+    scale: -0.55 1;
+  }
+  94%,
+  100% {
+    scale: 1 1;
+  }
+}
+.twinkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #ffd166;
+  box-shadow:
+    4px 0 #fff,
+    -4px 0 #fff,
+    0 4px #fff,
+    0 -4px #fff;
+  opacity: 0;
+  animation: tw 2.6s steps(4) infinite;
+}
+.active .twinkle {
+  animation-duration: 1.1s;
+}
+.tw1 {
+  left: calc(var(--px) * 1);
+  top: calc(var(--px) * 5);
+  animation-delay: 0s;
+}
+.tw2 {
+  left: calc(var(--px) * 18);
+  top: calc(var(--px) * 4);
+  animation-delay: -0.9s;
+}
+.tw3 {
+  left: calc(var(--px) * 10);
+  top: calc(var(--px) * 0);
+  animation-delay: -1.7s;
+}
+@keyframes tw {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── NARWHAL: porpoises along the surface, spiral tusk glinting ── */
+.narwhal {
+  --T: 14s;
+  --cy: calc(var(--surf) + var(--px) * 1);
+}
+.narwhal .move {
+  animation: porpoise 4s ease-in-out infinite alternate;
+}
+@keyframes porpoise {
+  from {
+    translate: 0 calc(var(--pxn) * 3px);
+  }
+  to {
+    translate: 0 calc(var(--pxn) * -3px);
+  }
+}
+.glint {
+  position: absolute;
+  left: calc(var(--px) * 22.5);
+  top: calc(var(--px) * 9);
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  box-shadow:
+    4px 0 #fff,
+    -4px 0 #fff,
+    0 4px #fff,
+    0 -4px #fff,
+    8px 0 #ffd166,
+    -8px 0 #ffd166;
+  opacity: 0;
+  animation: glint 3.2s steps(4) infinite;
+}
+.active .glint {
+  animation-duration: 1.2s;
+}
+@keyframes glint {
+  0%,
+  72% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  86% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* ── start each stage at its own point in the cycle ────────────── */
+.stage .actor,
+.stage .move,
+.stage .strip,
+.stage .ink,
+.stage .jet,
+.stage .spout b:nth-of-type(1),
+.stage .glint,
+.stage .tw1 {
+  animation-delay: calc(var(--ph) * -1);
+}
+.stage .spout b:nth-of-type(2) {
+  animation-delay: calc(var(--ph) * -1 + 0.12s);
+}
+.stage .tw2 {
+  animation-delay: calc(var(--ph) * -1 - 0.9s);
+}
+.stage .tw3 {
+  animation-delay: calc(var(--ph) * -1 - 1.7s);
+}
+
+/* ── reduced motion: a single static pose ──────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .stage *,
+  .stage *::before,
+  .stage *::after {
+    animation: none !important;
+    will-change: auto;
+  }
+  .bubs,
+  .spout,
+  .twinkle,
+  .glint,
+  .ink,
+  .wake,
+  .plankton {
+    display: none;
+  }
+}

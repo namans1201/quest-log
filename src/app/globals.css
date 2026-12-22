@@ -1,26 +1,235 @@
 @import "tailwindcss";
 
+/* ── Aqua Splash Arcade palette ─────────────────────────────── */
+@theme {
+  --color-aqua: #85ced1; /* Pantone 14-4812 Aqua Splash (CotY 2027) */
+  --color-aqua-light: #b9e4e5;
+  --color-aqua-deep: #3fa3a8;
+  --color-lagoon: #1d5c63;
+  --color-abyss: #0e2a33;
+  --color-foam: #eef9f8;
+  --color-sand: #fff4de;
+  --color-coral: #ff7a59;
+  --color-sun: #ffd166;
+  --color-berry: #ef476f;
+  --color-kelp: #5bc27a;
+  --color-orchid: #9b7ede;
+  --color-sky: #4d8de8;
+  --color-grape: #b565c9;
+
+  --font-display: var(--font-press-start), ui-monospace, monospace;
+  --font-pixel: var(--font-pixelify), ui-sans-serif, system-ui, sans-serif;
+  --font-digits: var(--font-vt323), ui-monospace, monospace;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-foam);
+  color: var(--color-abyss);
+  font-family: var(--font-pixel);
+}
+
+/* ── Pixel primitives ───────────────────────────────────────── */
+
+/* Notched-corner box with chunky border + hard shadow. */
+.pixel-box {
+  --px: 4px;
+  --shadow: var(--color-abyss);
+  position: relative;
+  background: var(--bg, var(--color-sand));
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--color-abyss),
+    0 var(--px) 0 0 var(--color-abyss),
+    calc(var(--px) * -1) 0 0 0 var(--color-abyss),
+    var(--px) 0 0 0 var(--color-abyss),
+    calc(var(--px) * 2) calc(var(--px) * 2) 0 0 var(--shadow);
+  margin: var(--px);
+}
+
+.pixel-btn {
+  --px: 3px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  background: var(--bg, var(--color-coral));
+  color: var(--fg, var(--color-abyss));
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--color-abyss),
+    0 var(--px) 0 0 var(--color-abyss),
+    calc(var(--px) * -1) 0 0 0 var(--color-abyss),
+    var(--px) 0 0 0 var(--color-abyss),
+    inset 0 calc(var(--px) * -1) 0 0 rgb(0 0 0 / 0.18),
+    calc(var(--px) * 1.5) calc(var(--px) * 1.5) 0 calc(var(--px) * 0.5) var(--color-abyss);
+  margin: var(--px);
+  transition: transform 60ms steps(1), box-shadow 60ms steps(1), filter 120ms;
+  cursor: pointer;
+  user-select: none;
+}
+.pixel-btn:hover {
+  filter: brightness(1.06);
+}
+.pixel-btn:active,
+.pixel-btn[aria-pressed="true"] {
+  transform: translate(3px, 3px);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--color-abyss),
+    0 var(--px) 0 0 var(--color-abyss),
+    calc(var(--px) * -1) 0 0 0 var(--color-abyss),
+    var(--px) 0 0 0 var(--color-abyss),
+    inset 0 var(--px) 0 0 rgb(0 0 0 / 0.18);
+}
+.pixel-btn:focus-visible,
+.pixel-focus:focus-visible {
+  outline: 3px dashed var(--color-abyss);
+  outline-offset: 6px;
+}
+.pixel-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* Checkerboard dither used for stripes / progress bars. */
+.dither {
+  background-image: conic-gradient(rgb(0 0 0 / 0.12) 25%, transparent 0 50%, rgb(0 0 0 / 0.12) 0 75%, transparent 0);
+  background-size: 4px 4px;
+}
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.bob {
+  animation: bob 1.6s steps(4) infinite;
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+.wobble {
+  animation: wobble 3s steps(6) infinite;
+}
+
+@keyframes stamp {
+  0% {
+    transform: scale(1.8) rotate(-14deg);
+  }
+  60% {
+    transform: scale(0.92) rotate(-8deg);
+  }
+  100% {
+    transform: scale(1) rotate(-8deg);
+  }
+}
+.stamp {
+  animation: stamp 260ms steps(5) both;
+}
+
+/* transform-only so content is never invisible if animations are paused */
+@keyframes pop {
+  0% {
+    transform: scale(0.94) translateY(6px);
+  }
+  100% {
+    transform: none;
+  }
+}
+.pop {
+  animation: pop 180ms steps(4) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ── Toolbar controls (shared by PixelSelect / PixelSegmented / search / chips) ─────────
+   One height, one border, one font size so every control sits on the same baseline. */
+:root {
+  --ctl-h: 36px;
+}
+.px-ctl {
+  box-sizing: border-box;
+  height: var(--ctl-h);
+  border: 3px solid var(--color-abyss);
+  background: #fff;
+  color: var(--color-abyss);
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  line-height: 1;
+}
+.px-ring:focus-visible {
+  outline: 3px dashed var(--color-abyss);
+  outline-offset: 2px;
+}
+.px-ring-in:focus-visible {
+  outline: 2px dashed var(--color-coral);
+  outline-offset: -5px;
+}
+
+/* horizontally scrolling row with hidden scrollbar and faded edges */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
+}
+@media (min-width: 640px) {
+  .fade-x {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* heart favourite toggle: grey outline when off, tiny transform-only pop when switched on */
+.heart-off {
+  filter: grayscale(1) brightness(1.5) opacity(0.55);
+}
+@keyframes heartpop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.heart-pop {
+  animation: heartpop 220ms steps(4) both;
 }

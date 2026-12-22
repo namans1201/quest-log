@@ -1,0 +1,948 @@
+[
+  {
+    "id": "globle",
+    "name": "Globle",
+    "url": "https://globle-game.com/",
+    "publisher": "Trainwreck Labs (The Abe Train)",
+    "category": "geography",
+    "description": "Guess the mystery country on a 3D globe; each wrong guess is shaded hotter the closer it is.",
+    "cadence": "daily (plus unlimited practice)",
+    "paywall": "free, no account (ads)",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "high",
+      "source": "FAQ string in JS bundle: 'The mystery country changes and your guesses reset at midnight in your time zone.' (globle-game.com/assets/index-*.js)"
+    },
+    "numbering": null,
+    "share": {
+      "example": "🌎 Dec 16, 2026 🌍\n🔥 4 | Avg. Guesses: 7.25\n🟧🟥🟩 = 3\n\nhttps://globle-game.com\n#globle",
+      "headerRegex": "^🌎 ([A-Z][a-z]{2} \\d{1,2}, \\d{4}) 🌍",
+      "detectRegex": "globle-game\\.com[\\s\\S]*#globle"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://globle-game.com/",
+      "https://globle-game.com/assets/index-DUJ1p8fk.js",
+      "https://beebom.com/puzzle/when-does-globle-reset/"
+    ],
+    "notes": "No puzzle number; share header carries the local date (dayjs 'MMM D, YYYY'). Same header as Globle: Capitals, so match the URL/hashtag to tell them apart. Open-source origins (github.com/the-abe-train/globle) but current site is a SolidJS rebuild."
+  },
+  {
+    "id": "globle-capitals",
+    "name": "Globle: Capitals",
+    "url": "https://globle-capitals.com/",
+    "publisher": "Trainwreck Labs (The Abe Train)",
+    "category": "geography",
+    "description": "Globle variant: find the mystery capital city using proximity-coloured guesses on a globe.",
+    "cadence": "daily (plus practice)",
+    "paywall": "free, no account (ads)",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "high",
+      "source": "FAQ chunk (_build/assets/faq-*.js): 'The Mystery Capital changes and your guesses reset at midnight in your time zone.'"
+    },
+    "numbering": null,
+    "share": {
+      "example": "🌎 Dec 16, 2026 🌍\n🔥 2 | Avg. Guesses: 5.5\n🟥🟩 = 2\n\nhttps://globle-capitals.com\n#globle #capitals",
+      "headerRegex": "^🌎 ([A-Z][a-z]{2} \\d{1,2}, \\d{4}) 🌍",
+      "detectRegex": "globle-capitals\\.com[\\s\\S]*#capitals"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://globle-capitals.com/",
+      "https://globle-capitals.com/_build/assets/faq-DPxMEeHc.js",
+      "https://globle-capitals.com/_build/assets/game-YhvEbeXK.js"
+    ],
+    "notes": "Privacy policy references Snack Media ad network; contact via trainwrecklabs.com."
+  },
+  {
+    "id": "worldle",
+    "name": "Worldle",
+    "url": "https://worldle.teuteuf.fr/",
+    "publisher": "Teuteuf Games",
+    "category": "geography",
+    "description": "Identify a country or territory from its silhouette in 6 guesses using distance and direction hints, then bonus rounds.",
+    "cadence": "daily (archive for premium)",
+    "paywall": "free; optional Teuteuf premium for archive/no ads",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "high",
+      "source": "Worldle FAQ (in page HTML): 'A new Worldle puzzle is available every day at 0:00 AM (midnight) in your device's local time zone.' Day key = dayjs(Date.now()).format('YYYY-MM-DD') (local)."
+    },
+    "numbering": {
+      "epoch": "2022-01-21",
+      "epochNumber": 0,
+      "formula": "floor(localDate - 2022-01-21 in days)",
+      "todayExample": "2026-12-16 => #1790",
+      "verifiedExample": "Derived from bundle constant a()('2022-01-21') and MM(e)=diff(day); not cross-checked against a live screenshot",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "#Worldle #1790 (16.12.2026) 3/6 (100%)\n🟩🟩🟩🟩🟩🎉\n🔥 12 day streak\nhttps://worldle.teuteuf.fr",
+      "headerRegex": "^#Worldle #(\\d+) \\((\\d{2}\\.\\d{2}\\.\\d{4})\\) ([1-6X])/6"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://worldle.teuteuf.fr/",
+      "https://teuteuf.fr/"
+    ],
+    "notes": "Teuteuf JS bundles also support ?forceDate= query for testing."
+  },
+  {
+    "id": "flagle",
+    "name": "Flagle",
+    "url": "https://www.flagle.io/",
+    "publisher": "Teuteuf Games",
+    "category": "geography",
+    "description": "Reveal a hidden flag tile-by-tile by guessing countries; bonus trivia rounds about the answer.",
+    "cadence": "daily",
+    "paywall": "free; optional premium",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "medium-high",
+      "source": "Bundle: dayString = dayjs().format('YYYY-MM-DD') (device local); Teuteuf family convention (Worldle FAQ says local midnight)."
+    },
+    "numbering": {
+      "epoch": "2022-02-21",
+      "epochNumber": 0,
+      "formula": "floor(localDate - 2022-02-21 in days)",
+      "todayExample": "2026-12-16 => #1759",
+      "verifiedExample": "bundle constant s=a()('2022-02-21'), l(e)=floor(diff day)",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "#Flagle #1759 (16.12.2026) 4/6\n🟥🟥🟩\n🟩🟩🟩\nhttps://www.flagle.io",
+      "headerRegex": "^#Flagle #(\\d+) \\((\\d{2}\\.\\d{2}\\.\\d{4})\\) ([1-6X])/6"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://www.flagle.io/"
+    ],
+    "notes": ""
+  },
+  {
+    "id": "tradle",
+    "name": "Tradle",
+    "url": "https://games.oec.world/en/tradle/",
+    "publisher": "OEC (Observatory of Economic Complexity / Datawheel)",
+    "category": "geography / trade",
+    "description": "Guess the country from a treemap of what it exports, Worldle-style with distance and direction feedback.",
+    "cadence": "daily",
+    "paywall": "free",
+    "reset": {
+      "type": "fixed",
+      "tz": "Etc/UTC",
+      "localTime": "00:00",
+      "utcNote": "00:00 UTC every day, i.e. 19:00 EST / 20:00 EDT in New York, 05:30 IST. No DST shift (UTC).",
+      "confidence": "high",
+      "source": "Bundle: Qp() returns DateTime.now().toUTC().toFormat('yyyy-MM-dd') (luxon) as the day key."
+    },
+    "numbering": {
+      "epoch": "2022-03-06",
+      "epochNumber": 0,
+      "formula": "days between 2022-03-06 and current UTC date",
+      "todayExample": "2026-12-16 (UTC) => #1746",
+      "verifiedExample": "bundle: yp=DateTime.fromISO('2022-03-06'); g=floor(Interval(yp, day).length('day'))",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "#Tradle #1746 4/6\n🟩🟩🟩🟨⬜\n🟩🟩🟩🟩🟩\nhttps://oec.world/en/games/tradle",
+      "headerRegex": "^#Tradle (?:#AprilFoolsDay )?#(\\d+) ([1-6X])/6"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://games.oec.world/en/tradle/",
+      "https://oec.world/en/games/tradle"
+    ],
+    "notes": "oec.world/en/games/tradle sends X-Frame-Options: SAMEORIGIN; the games.oec.world host sends none. One of the few UTC-anchored geo games."
+  },
+  {
+    "id": "travle",
+    "name": "Travle",
+    "url": "https://travle.earth/",
+    "publisher": "Teuteuf Games (created by imois)",
+    "category": "geography",
+    "description": "Name the chain of bordering countries that connects a start country to an end country in as few guesses as possible.",
+    "cadence": "daily (several regional maps: world, USA, GBR, FRA, IND...)",
+    "paywall": "free; archive is premium",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "high",
+      "source": "Bundle: puzzle index computed with luxon DateTime.now().setZone(Intl...resolvedOptions().timeZone) vs startDate; i18n 'A new puzzle is released daily at midnight!'"
+    },
+    "numbering": {
+      "epoch": "2022-12-15",
+      "epochNumber": 1,
+      "formula": "floor(localDays since 2022-12-15)+1",
+      "todayExample": "2026-12-16 => #1463",
+      "verifiedExample": "bundle: startDate:[2022,12,15]; T(e,t,a)=floor(now.diff(start,'days'))+1; site shows 'Travle turns 4' on 2026-12-15",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "#travle #1463 +2 🟩🟩🟧✅ https://travle.earth",
+      "headerRegex": "^#travle(?:_([a-z]{3}))? #(\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://travle.earth/"
+    ],
+    "notes": "Regional variants share as #travle_usa, #travle_gbr etc. with their own start dates (e.g. GBR/FRA 2023-06-19)."
+  },
+  {
+    "id": "countryle",
+    "name": "Countryle",
+    "url": "https://countryle.com/",
+    "publisher": "Countryle (independent; @countryleapp)",
+    "category": "geography",
+    "description": "Wordle-style country guessing using hemisphere, continent, temperature, population and coordinate clues.",
+    "cadence": "daily",
+    "paywall": "free (ads)",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "medium",
+      "source": "Angular bundle keys the daily country by local date string DD/MM/YYYY built from getDate()/getMonth() (device local). No explicit FAQ found."
+    },
+    "numbering": {
+      "epoch": null,
+      "epochNumber": null,
+      "formula": "number comes from a server-side schedule (hidden-api/countries.php mapping date->number)",
+      "todayExample": null,
+      "verifiedExample": null,
+      "confidence": "low"
+    },
+    "share": {
+      "example": "#Countryle 1380\nGuessed in 4 tries.\n\n⬜🟩🔼🔽🟨\n🟩🟩🟩🟩🟩\nhttps://countryle.com",
+      "headerRegex": "^#Countryle (\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://countryle.com/",
+      "https://countryle.com/main.8fad4d9b785aef85.js"
+    ],
+    "notes": "countryle.com wraps itself in an iframe (index.html). Sister game: capitale.countryle.com. Share header has no '#' before the number."
+  },
+  {
+    "id": "statele",
+    "name": "Statele",
+    "url": "https://statele.teuteuf.fr/",
+    "publisher": "Teuteuf Games",
+    "category": "geography (US states)",
+    "description": "Worldle for US states: guess the state from its outline, with bonus trivia rounds.",
+    "cadence": "daily",
+    "paywall": "free; optional premium",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "medium-high",
+      "source": "Teuteuf dayjs local day key (same code pattern as Worldle)."
+    },
+    "numbering": {
+      "epoch": "2022-12-07",
+      "epochNumber": 0,
+      "formula": "floor(localDate - 2022-12-07 in days)",
+      "todayExample": "2026-12-16 => #1470",
+      "verifiedExample": "bundle: a=r()('2022-12-07'); E(e)=floor(diff day)",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "#Statele #1470 (16.12.2026) 2/6 (100%)\n🟩🟩🟩🟨⬜➡️\n🟩🟩🟩🟩🟩🎉\nhttps://statele.teuteuf.fr",
+      "headerRegex": "^#Statele #(\\d+) \\((\\d{2}\\.\\d{2}\\.\\d{4})\\) ([1-6X])/6"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://statele.teuteuf.fr/"
+    ],
+    "notes": "The user's 'Statele/Wordle-style state games' request; WhereTaken US is the photo-based US equivalent."
+  },
+  {
+    "id": "geogrid",
+    "name": "GeoGrid",
+    "url": "https://www.geogridgame.com/",
+    "publisher": "Teuteuf Games",
+    "category": "geography / trivia",
+    "description": "Fill a 3x3 grid with countries matching row and column categories; rarer answers score better.",
+    "cadence": "daily (plus USA board)",
+    "paywall": "free; optional premium",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "high",
+      "source": "FAQ on site: 'A new game is released every day at 0:00 am (midnight), local time of your device!'"
+    },
+    "numbering": {
+      "epoch": null,
+      "epochNumber": null,
+      "formula": "Board # is server-assigned (archive starts 2024-04-01 for world, 2026-05-01 for USA)",
+      "todayExample": null,
+      "verifiedExample": null,
+      "confidence": "low"
+    },
+    "share": {
+      "example": "🟩🟨🟦\n🟥🟩🟩\n🟩🟩🟨\nScore: 412.3 | Rank: 1,204/55,310\nBoard #985 | ♾️ Mode: Off\nhttps://geogridgame.com",
+      "headerRegex": "Board #(\\d+) \\| ♾️ Mode: (?:On|Off)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://www.geogridgame.com/"
+    ],
+    "notes": "Share text starts with the emoji grid, so match the 'Board #' line anywhere rather than the first line."
+  },
+  {
+    "id": "geoconnections",
+    "name": "GeoConnections",
+    "url": "https://geoconnections.net/",
+    "publisher": "Teuteuf Games",
+    "category": "geography",
+    "description": "NYT-Connections-style grouping of 16 countries/cities/landmarks into 4 geographic categories.",
+    "cadence": "daily",
+    "paywall": "free; optional premium",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "high",
+      "source": "FAQ text in bundle: 'Come back every day at midnight local time.'"
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": true,
+    "sources": [
+      "https://geoconnections.net/"
+    ],
+    "notes": "Share format not extracted (lazy chunk)."
+  },
+  {
+    "id": "whentaken",
+    "name": "WhenTaken",
+    "url": "https://whentaken.com/",
+    "publisher": "Teuteuf Games",
+    "category": "history / geography",
+    "description": "Five photos a day: guess where on the map and in what year each was taken (max 1000 points).",
+    "cadence": "daily (plus community/archive)",
+    "paywall": "free; optional premium",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "medium-high",
+      "source": "Bundle: daily fetched with dayjs().format('YYYY-MM-DD') (device local)."
+    },
+    "numbering": {
+      "epoch": "2024-02-28",
+      "epochNumber": 1,
+      "formula": "localDays since 2024-02-28 + 1",
+      "todayExample": "2026-12-16 => #1023",
+      "verifiedExample": "Lemmy post titled '#WhenTaken #215 (29.09.2024)' matches 2024-02-28 = #1; bundle constant '2024-02-28'",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "#WhenTaken #1023 (16.12.2026)\n\nI scored 812/1000 ⭐\n\n1️⃣📍120 km - 🗓️3 yrs - ⚡️182/200\n...\nhttps://whentaken.com",
+      "headerRegex": "^#WhenTaken #(\\d+) \\((\\d{2}\\.\\d{2}\\.\\d{4})\\)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://whentaken.com/",
+      "https://links.hackliberty.org/post/2821203"
+    ],
+    "notes": "Same codebase also serves movies.whentaken.com (WhenTaken Movies) and wheretaken.com."
+  },
+  {
+    "id": "wheretaken",
+    "name": "WhereTaken",
+    "url": "https://wheretaken.com/",
+    "publisher": "Teuteuf Games",
+    "category": "geography",
+    "description": "Place a pin on the map to guess where a photo was taken; Classic (country) and US variants exist.",
+    "cadence": "daily",
+    "paywall": "free; optional premium",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "medium",
+      "source": "Shares the WhenTaken Next.js codebase (dayjs local day key)."
+    },
+    "numbering": {
+      "epoch": "2024-10-28",
+      "epochNumber": 1,
+      "formula": "guess: localDays since 2024-10-28 + 1",
+      "todayExample": "2026-12-16 => #780 (unverified)",
+      "verifiedExample": "Bundle exports dates 2024-02-28 / 2024-10-28 / 2025-01-13 for the three site modes; mapping to WhereTaken not confirmed",
+      "confidence": "low"
+    },
+    "share": {
+      "example": "#WhereTaken #780 (16.12.2026) ...",
+      "headerRegex": "^#WhereTaken(?: ?\\w+)? #(\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://wheretaken.com/",
+      "https://wheretaken.teuteuf.fr/"
+    ],
+    "notes": "Share format assumed by analogy with WhenTaken; verify before relying on it. Classic version at wheretaken.teuteuf.fr, US at wheretakenusa.teuteuf.fr."
+  },
+  {
+    "id": "maptap",
+    "name": "MapTap",
+    "url": "https://maptap.gg/",
+    "publisher": "MapTap (independent; also iOS app)",
+    "category": "geography",
+    "description": "Tap five famous places on a blank world map each day; scored on distance and speed.",
+    "cadence": "daily",
+    "paywall": "free; optional account",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "high",
+      "source": "Bundle: computeTodayPuzzleId() counts calendar days from local date; an opt-in 'UTC time' setting switches the roll-over to 00:00 UTC."
+    },
+    "numbering": {
+      "epoch": "2024-06-21",
+      "epochNumber": 0,
+      "formula": "calendar days between 2024-06-21 and local date",
+      "todayExample": "2026-12-16 => #908",
+      "verifiedExample": "bundle: maptap_start=new Date(2024,5,21); daysBetweenCalendarDates(...)",
+      "confidence": "medium-high"
+    },
+    "share": {
+      "example": "www.maptap.gg December 16\n🎯93 🏆88 👑100 😁71 🌍95\nFinal score: 873",
+      "headerRegex": "^(?:<?https?://)?(?:www\\.)?maptap\\.gg>? ([A-Z][a-z]+) (\\d{1,2})|^MapTap ([A-Z][a-z]+) (\\d{1,2})"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://maptap.gg/"
+    ],
+    "notes": "Share uses date (month + day), not the puzzle number. 'Final score: N' line is a reliable secondary marker."
+  },
+  {
+    "id": "timeguessr",
+    "name": "TimeGuessr",
+    "url": "https://timeguessr.com/play?mode=daily",
+    "publisher": "TimeGuessr (independent)",
+    "category": "history / geography",
+    "description": "Five historical photos: guess the year and the location of each, up to 50,000 points.",
+    "cadence": "daily (plus unlimited/multiplayer)",
+    "paywall": "free; optional account",
+    "reset": {
+      "type": "fixed",
+      "tz": "Etc/UTC",
+      "localTime": "07:00",
+      "utcNote": "Server decides one global daily. Did NOT roll over at 00:00 UTC (still #1294 at 00:03 UTC on 2026-12-16). Admin code treats the daily date as (UTC now - 7h), i.e. roll-over ~07:00 UTC (= midnight US Mountain standard / 23:00 PST, 12:30 IST). Unverified.",
+      "confidence": "low",
+      "source": "Observation of https://timeguessr.com/__data.json dailyNumber + admin bundle: G.getUTCHours()<7 && G.setUTCDate(G.getUTCDate()-1)"
+    },
+    "numbering": {
+      "epoch": "2023-06-01",
+      "epochNumber": 1,
+      "formula": "dailyNumber from server; if roll-over is 07:00 UTC, #1294 = 2026-12-15 'daily date'",
+      "todayExample": "#1294 live at 2026-12-16T00:03Z",
+      "verifiedExample": "__data.json returned dailyNumber 1294 at 2026-12-15T23:54Z and 2026-12-16T00:03Z",
+      "confidence": "low"
+    },
+    "share": {
+      "example": "TimeGuessr #1294 38,512/50,000 🌎🟩🟨⬛📅🟩🟩⬛ ... https://timeguessr.com",
+      "headerRegex": "^TimeGuessr #(\\d+)(?: —)? ([\\d,]+)/50,000"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://timeguessr.com/",
+      "https://timeguessr.com/__data.json"
+    ],
+    "notes": "Best: fetch dailyNumber from https://timeguessr.com/__data.json (SvelteKit data endpoint) server-side if we want an exact number; re-check the reset time empirically around 07:00 UTC."
+  },
+  {
+    "id": "chronophoto",
+    "name": "Chronophoto",
+    "url": "https://www.chronophoto.app/web.html?mode=daily",
+    "publisher": "Chronophoto (independent; family incl. dailyworld.app, guessthecountry.app)",
+    "category": "history",
+    "description": "Guess the year each of five photos was taken; up to 1,000 points per photo.",
+    "cadence": "daily (plus unlimited and party)",
+    "paywall": "free (ads)",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "high",
+      "source": "Site FAQ: 'The Daily has five new photos every day, the same for everyone, and resets at midnight your time.'"
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": true,
+    "sources": [
+      "https://www.chronophoto.app/"
+    ],
+    "notes": "Share format not extracted (inline script)."
+  },
+  {
+    "id": "historicale",
+    "name": "Historicale",
+    "url": "https://historicale.com/",
+    "publisher": "Teuteuf Games",
+    "category": "history",
+    "description": "Place historical events in the correct order on a timeline.",
+    "cadence": "daily",
+    "paywall": "free",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "high",
+      "source": "Bundle: ql() builds today's key from local getFullYear/getMonth/getDate."
+    },
+    "numbering": {
+      "epoch": "2026-06-15",
+      "epochNumber": 0,
+      "formula": "days since 2026-06-15 (UTC date math on local date key)",
+      "todayExample": "2026-12-16 => #184 (could be #185 if +1 offset)",
+      "verifiedExample": "bundle: kg='2026-06-15'; qb(a)=round((date-kg)/day)",
+      "confidence": "medium"
+    },
+    "share": {
+      "example": "Historicale - Timeline Mode #184 📅 2026-12-16 🟩🟩🟥🟩🟩 Accuracy: 80% https://historicale.com",
+      "headerRegex": "^Historicale - [\\w ]+ #(\\d+) 📅 (\\d{4}-\\d{2}-\\d{2})"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://historicale.com/"
+    ],
+    "notes": "This is the closest live 'Wordle for history' timeline game; Wikitrivia daily is the other."
+  },
+  {
+    "id": "hexhunt",
+    "name": "HexHunt",
+    "url": "https://thehexhunt.com/",
+    "publisher": "Teuteuf Games",
+    "category": "geography",
+    "description": "Hunt seven locations around the globe on a hexagon grid (max 1400 points).",
+    "cadence": "daily (plus unlimited)",
+    "paywall": "free",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "high",
+      "source": "Bundle: ge() day key from local getFullYear/getMonth/getDate."
+    },
+    "numbering": {
+      "epoch": "2026-08-19",
+      "epochNumber": 1,
+      "formula": "days since 2026-08-19 + 1",
+      "todayExample": "2026-12-16 => #120",
+      "verifiedExample": "bundle: he=Date.UTC(2026,7,19); B(e)=floor((date-he)/day)+1",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "HexHunt #120 — 1050/1400",
+      "headerRegex": "HexHunt #(\\d+) — (\\d+)/1400"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://thehexhunt.com/"
+    ],
+    "notes": "New (Aug 2026). Share header inferred from OG-title template; full share text not extracted."
+  },
+  {
+    "id": "thursday-thirty",
+    "name": "Thursday Thirty",
+    "url": "https://t30.teuteuf.fr/",
+    "publisher": "Teuteuf Games",
+    "category": "geography trivia",
+    "description": "Thirty geography quiz questions released once a week on Thursday.",
+    "cadence": "weekly (Thursday)",
+    "paywall": "free",
+    "reset": {
+      "type": "fixed",
+      "tz": "Etc/UTC",
+      "localTime": "00:00",
+      "utcNote": "Weekly: Thursday 00:00 UTC (week index = floor((now - 2026-01-15T00:00Z)/7d)+1). Low confidence: code is from the stats page.",
+      "confidence": "low",
+      "source": "Bundle: C=new Date('2026-01-15'); E=floor((now-C)/604800000); L=E+1; week 0 'Grand Tour' 2025-12-18."
+    },
+    "numbering": {
+      "epoch": "2026-01-15",
+      "epochNumber": 1,
+      "formula": "weeks since 2026-01-15 + 1",
+      "todayExample": "week of 2026-12-10 => w48",
+      "verifiedExample": null,
+      "confidence": "medium"
+    },
+    "share": null,
+    "embeddable": true,
+    "sources": [
+      "https://t30.teuteuf.fr/"
+    ],
+    "notes": "Weekly cadence - app should support a 'weekly' schedule type."
+  },
+  {
+    "id": "geoguessr-daily",
+    "name": "GeoGuessr Daily Challenge",
+    "url": "https://www.geoguessr.com/daily-challenges",
+    "publisher": "GeoGuessr AB",
+    "category": "geography",
+    "description": "Five Street View locations, same for everyone; the one GeoGuessr mode playable without PRO.",
+    "cadence": "daily",
+    "paywall": "free account (sign-in) required; everything else is PRO",
+    "reset": {
+      "type": "fixed",
+      "tz": null,
+      "localTime": null,
+      "utcNote": "Unknown. Same challenge token (7dZEi581wDkbFYge) was still served at 00:03 UTC 2026-12-16, so probably not 00:00 UTC; secondary sites claim midnight UTC. Needs a re-check.",
+      "confidence": "low",
+      "source": "https://www.geoguessr.com/api/v3/challenges/daily-challenges/today (public JSON: token, participants)"
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": false,
+    "sources": [
+      "https://www.geoguessr.com/daily-challenges",
+      "https://www.geoguessr.com/api/v3/challenges/daily-challenges/today"
+    ],
+    "notes": "CSP frame-ancestors 'self' *.geoguessr.com. Page says 'Play for free! 5 locations, refreshed daily.' The public 'today' API returns the current token: polling it is a reliable way to detect roll-over."
+  },
+  {
+    "id": "foodguessr",
+    "name": "FoodGuessr",
+    "url": "https://www.foodguessr.com/",
+    "publisher": "FoodGuessr Team",
+    "category": "geography / food",
+    "description": "See a dish photo and pin where in the world it comes from.",
+    "cadence": "daily (plus quick play)",
+    "paywall": "free",
+    "reset": {
+      "type": "fixed",
+      "tz": "Etc/UTC",
+      "localTime": "00:00",
+      "utcNote": "00:00 UTC daily (no DST).",
+      "confidence": "high",
+      "source": "Site FAQ JSON-LD: 'The daily challenge resets every day at midnight UTC.'"
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": false,
+    "sources": [
+      "https://www.foodguessr.com/"
+    ],
+    "notes": "X-Frame-Options: SAMEORIGIN."
+  },
+  {
+    "id": "wiki-game-daily",
+    "name": "The Wiki Game Daily",
+    "url": "https://www.thewikigamedaily.com/",
+    "publisher": "Hey Good Game (hey.gg)",
+    "category": "wiki",
+    "description": "One shared daily Wikipedia race: get from a start article to a target article in the fewest link clicks.",
+    "cadence": "daily",
+    "paywall": "free, no sign-up",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "high",
+      "source": "Site FAQ: 'A new Wikipedia race challenge is released every day at midnight.' Bundle computes today's date from local time (Date.now()-getTimezoneOffset) and sends X-Timezone header to play.hey.gg API."
+    },
+    "numbering": null,
+    "share": {
+      "example": "Pizza ➡️ Mount Everest ⏰ 01:42 🦶4 🔗 https://www.thewikigamedaily.com",
+      "headerRegex": "^(.+?) ➡️ (.+?) ⏰ ([\\d:]+) 🦶(\\d+)",
+      "detectRegex": "🦶\\d+[\\s\\S]*thewikigamedaily\\.com"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://www.thewikigamedaily.com/",
+      "https://www.thewikigamedaily.com/_next/static/chunks/pages/index-68edac5a43ba3beb.js"
+    ],
+    "notes": "This is the 'Wiki Game Daily' the user named. Different from thewikigame.com (unlimited multi-mode Wiki Game, same Hey Good Game network). No puzzle number in share; detect via URL + 🦶 click count. Optional variant includes the full path in parentheses."
+  },
+  {
+    "id": "wikitrivia",
+    "name": "Wikitrivia",
+    "url": "https://wikitrivia.tomjwatson.com/",
+    "publisher": "Tom J Watson",
+    "category": "history / wiki",
+    "description": "Place Wikipedia/Wikidata events and inventions on a timeline in the correct order; has a daily mode.",
+    "cadence": "daily mode + unlimited",
+    "paywall": "free",
+    "reset": {
+      "type": "fixed",
+      "tz": "Etc/UTC",
+      "localTime": "00:00",
+      "utcNote": "Daily rolls at 00:00 UTC (no DST).",
+      "confidence": "high",
+      "source": "Bundle: getCurrentUtcDateKey()=new Date().toISOString().slice(0,10); formatTimeUntilNextDaily() counts to next UTC midnight."
+    },
+    "numbering": null,
+    "share": {
+      "example": "#wikitrivia / Daily for Dec 16 2026\n\n🟩🟩🟥🟩\n\nScore / 7 / Bronze\n\nhttps://wikitrivia.tomjwatson.com/daily?s=1",
+      "headerRegex": "^#wikitrivia / Daily for ([A-Z][a-z]{2} \\d{1,2} \\d{4})"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://wikitrivia.tomjwatson.com/"
+    ],
+    "notes": "Originally unlimited-only; daily mode now exists."
+  },
+  {
+    "id": "redactle",
+    "name": "Redactle",
+    "url": "https://redactle.net/",
+    "publisher": "Redactle (Ben; redactle.net)",
+    "category": "wiki",
+    "description": "Reveal a fully redacted Wikipedia article by guessing words until you guess its title.",
+    "cadence": "daily (plus Junior mode and archive)",
+    "paywall": "free; optional account",
+    "reset": {
+      "type": "fixed",
+      "tz": "Etc/UTC",
+      "localTime": "16:00",
+      "utcNote": "16:00 UTC daily (no DST) = 11:00 EST / 12:00 EDT, 21:30 IST.",
+      "confidence": "high",
+      "source": "Bundle: G()=112+floor((now-1658937600000)/86400000) (1658937600 = 2022-07-27T16:00Z); about page: 'Daily streaks follow the Main puzzle's 16:00 UTC rollover.'"
+    },
+    "numbering": {
+      "epoch": "2022-07-27T16:00:00Z",
+      "epochNumber": 112,
+      "formula": "112 + floor((now - 2022-07-27T16:00Z)/1 day)",
+      "todayExample": "#1714 live from 2026-12-15T16:00Z to 2026-12-16T16:00Z",
+      "verifiedExample": "code-derived",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "You solved Redactle #1714! ...",
+      "headerRegex": "Redactle #(\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://redactle.net/",
+      "https://redactle.net/en/about"
+    ],
+    "notes": "Redactle Junior uses its own epoch 2026-03-19T00:00Z = #1 (00:00 UTC roll-over). Share text partially extracted (results title); regex kept loose."
+  },
+  {
+    "id": "krillion",
+    "name": "Krillion",
+    "url": "https://krillion.io/",
+    "publisher": "kp (solo dev)",
+    "category": "trivia",
+    "description": "Seven trivia prompts a day, 25 seconds each; rarer correct answers score more and 'dive' deeper.",
+    "cadence": "daily (Daily Dive; paid unlimited/themed packs)",
+    "paywall": "free daily; paid extras (archive, unlimited, packs)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "00:00",
+      "utcNote": "Midnight New York time: 05:00 UTC in winter (EST), 04:00 UTC in summer (EDT); 10:30 IST in winter.",
+      "confidence": "high",
+      "source": "Bundle: tz 'America/New_York', EPOCH_DATE '2026-07-16', dayNumberFor() and nextResetISO() trying -04:00/-05:00 offsets."
+    },
+    "numbering": {
+      "epoch": "2026-07-16",
+      "epochNumber": 1,
+      "formula": "days between 2026-07-16 and current America/New_York date + 1",
+      "todayExample": "ET date 2026-12-15 => #153; ET 2026-12-16 => #154",
+      "verifiedExample": "bo3.gg cites Dive #138 on 2026-11-30 -> matches formula",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Krillion #153 🦐 420  🐟🦑🦀🐙🐡🦈🐋  https://krillion.io",
+      "headerRegex": "^Krillion (?:⟲ )?#(\\d+) 🦐 (\\d+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://krillion.io/",
+      "https://beebom.com/puzzle/when-does-krillion-reset/",
+      "https://bo3.gg/articles/when-does-krillion-reset",
+      "https://theweek.com/culture-life/games/krillion-and-the-daily-trivia-games-drawing-in-younger-fans"
+    ],
+    "notes": "This is the user's 'Krillion/Skrillion'. Huge in late 2026 (reported ~6M DAU). Beware look-alike sites (playkrillion.com, krillion.game). X-Frame-Options SAMEORIGIN. Creator also promotes chainle.io (word chain) and moondle.io (categories)."
+  },
+  {
+    "id": "thrice",
+    "name": "Thrice",
+    "url": "https://thrice.geekswhodrink.com/",
+    "publisher": "Geeks Who Drink",
+    "category": "trivia",
+    "description": "Five trivia questions across five categories, each with three progressively easier clues (3/2/1 points, max 15).",
+    "cadence": "daily",
+    "paywall": "free",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "00:00",
+      "utcNote": "Midnight New York: 05:00 UTC (EST) / 04:00 UTC (EDT).",
+      "confidence": "high",
+      "source": "midnight_countdown_controller JS: counts down to midnight in 'America/New_York'."
+    },
+    "numbering": {
+      "epoch": "2024-06-05",
+      "epochNumber": 310,
+      "formula": "310 + days since 2024-06-05 (ET), assuming no skipped days",
+      "todayExample": "ET 2026-12-15 => #1233 (unverified)",
+      "verifiedExample": "Woot forum: 'Thrice Game #310' posted 2024-06-05, #311 2024-06-06, #312 2024-06-07",
+      "confidence": "medium"
+    },
+    "share": {
+      "example": "Thrice Game #1233 → 11 points!\n🟩🟩🟨⬛🟩\nthricegame.com",
+      "headerRegex": "^Thrice Game #(\\d+) → (\\d+) points?"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://thrice.geekswhodrink.com/",
+      "https://forums.woot.com/t/game-thrice/1703373?page=3"
+    ],
+    "notes": "X-Frame-Options SAMEORIGIN. Short link thricegame.com."
+  },
+  {
+    "id": "costcodle",
+    "name": "Costcodle",
+    "url": "https://costcodle.com/",
+    "publisher": "Costcodle (independent; not affiliated with Costco)",
+    "category": "trivia / prices",
+    "description": "Guess the price of a Costco item in 6 tries; a newer 'Checkout' mode prices a basket.",
+    "cadence": "daily (Classic + Checkout)",
+    "paywall": "free (ads)",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "high",
+      "source": "scripts/checkout/daily.js msUntilMidnight() uses local new Date(y,m,d+1); getGameNumber uses local Y/M/D."
+    },
+    "numbering": {
+      "epoch": "2023-09-21",
+      "epochNumber": 2,
+      "formula": "days between 2023-09-21 and local date + 2",
+      "todayExample": "2026-12-16 => #1184",
+      "verifiedExample": "code-derived (COSTCODLE_EPOCH_UTC=Date.UTC(2023,8,21); +2)",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Costcodle Classic #1184 3/6\n⬆️🟥⬇️🟨✅",
+      "headerRegex": "^Costcodle (?:Classic|Checkout) #(\\d+)(?: ([1-6X])/6)?"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://costcodle.com/",
+      "https://costcodle.com/scripts/main.js",
+      "https://costcodle.com/scripts/checkout/daily.js"
+    ],
+    "notes": "Checkout mode has its own share sentences ('I earned my Costcodle Gold Star on today's Costcodle...'), so also match /Costcodle/ loosely."
+  },
+  {
+    "id": "metazooa",
+    "name": "Metazooa",
+    "url": "https://metazooa.com/",
+    "publisher": "Trainwreck Labs (The Abe Train)",
+    "category": "trivia / biology",
+    "description": "Find the mystery animal by navigating the tree of life; each guess reveals the shared ancestor. Sister game Metaflora for plants.",
+    "cadence": "daily (plus practice)",
+    "paywall": "free (ads)",
+    "reset": {
+      "type": "fixed",
+      "tz": "Etc/UTC",
+      "localTime": "00:00",
+      "utcNote": "00:00 UTC (no DST).",
+      "confidence": "high",
+      "source": "Bundle: bi() = ms until setUTCHours(24,0,0,0); Pi() counts UTC days from Ln=new Date('2023-07-31')."
+    },
+    "numbering": {
+      "epoch": "2023-07-31",
+      "epochNumber": 0,
+      "formula": "UTC days since 2023-07-31 (Metaflora: since 2023-09-30)",
+      "todayExample": "2026-12-16 => #1234 (± 1, offset unverified)",
+      "verifiedExample": null,
+      "confidence": "medium"
+    },
+    "share": {
+      "example": "Metazooa Game #1234\n🐾 I figured it out in 6 guesses!\nmetazooa.com",
+      "headerRegex": "Metazooa(?: Game)? #(\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://metazooa.com/"
+    ],
+    "notes": "Share text NOT extracted from bundle; regex is a low-confidence guess. Same author as Globle."
+  },
+  {
+    "id": "murdle",
+    "name": "Murdle",
+    "url": "https://murdle.com/",
+    "publisher": "G. T. Karber",
+    "category": "logic / mystery",
+    "description": "Daily murder-mystery logic grid: deduce who, how, where and why from clues.",
+    "cadence": "daily",
+    "paywall": "free",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "low-medium",
+      "source": "index.html streak logic uses local toLocaleDateString('en-us') for today/yesterday; puzzle generated client-side with seedrandom."
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": true,
+    "sources": [
+      "https://murdle.com/"
+    ],
+    "notes": "Logic puzzle rather than trivia; include as 'mystery'. Noir-detective theme."
+  },
+  {
+    "id": "wheretaken-us",
+    "name": "WhereTaken US",
+    "url": "https://wheretakenusa.teuteuf.fr/",
+    "publisher": "Teuteuf Games",
+    "category": "geography (US states)",
+    "description": "Guess the US state a photo was taken in.",
+    "cadence": "daily",
+    "paywall": "free",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Rolls over at 00:00 in the player's own device timezone; no global instant.",
+      "confidence": "low-medium",
+      "source": "Teuteuf family convention (local midnight); not individually verified."
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": "unknown",
+    "sources": [
+      "https://teuteuf.fr/"
+    ],
+    "notes": "Listed on teuteuf.fr; not individually probed."
+  }
+]

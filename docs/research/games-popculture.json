@@ -1,0 +1,782 @@
+[
+  {
+    "id": "krillion",
+    "name": "Krillion",
+    "url": "https://krillion.io",
+    "publisher": "Indie: a 23-year-old US computer-science graduate who goes by 'kp' (per Euronews, 2026-12-05). Launched July 2026; reported 6M daily players.",
+    "category": "misc",
+    "description": "Seven open-ended trivia prompts a day, 25 seconds each; rarer valid answers score more and sink your krill deeper (Pointless-style).",
+    "cadence": "daily",
+    "paywall": "Daily Dive is free, no account needed. Paid: themed packs and extra Unlimited content. Optional sign-in for friends and leaderboards.",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "00:00",
+      "utcNote": "00:00 America/New_York = 05:00 UTC (EST, Nov-Mar) / 04:00 UTC (EDT, Mar-Nov).",
+      "confidence": "high",
+      "source": "JS bundle on krillion.io: const tz='America/New_York', EPOCH_DATE='2026-07-16', etDateString(); resetsAt = next 00:00 ET (tries -04:00/-05:00 offsets). The UI shows a 'next dive in HH:MM:SS' countdown and a 'midnight passed' banner."
+    },
+    "numbering": {
+      "epoch": "2026-07-16",
+      "epochNumber": 1,
+      "verifiedExample": "Code: dayNumberFor(d) = daysBetween(EPOCH_DATE, d) + 1 in ET, so 2026-12-16 ET = Dive #154.",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Krillion #154 🦐\n412\n\n🐟🦑🌟❌🐠🦐🐋\n\nhttps://krillion.io",
+      "headerRegex": "^Krillion (?:⟲ )?#(\\d+) 🦐"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://krillion.io",
+      "https://www.euronews.com/2026/12/05/krillion-whos-playing-the-online-trivia-game-thats-blowing-up-the-internet",
+      "https://www.hercampus.com/culture/games-like-krillion/"
+    ],
+    "notes": "The user's 'Krillion/Skrillion'. Share format is from buildShareText() in the bundle: line 1 'Krillion #N 🦐', line 2 the score, then one emoji per prompt for its rarity tier (Plankton→One in a Krillion 🌟). Archive shares use 'Krillion ⟲ #N 🦐'. Unlimited shares use 'Krillion ∞ #N 🦐' and do not count as the daily. A krillion.io link is appended only if that setting is on. The site sends X-Frame-Options SAMEORIGIN, so it cannot be iframed. A different site, krillion.me ('Daily Dive, Unlimited Mode & Free Archive', on Cloudflare), looks like an unofficial copy; link to krillion.io, which the press and the og:url use."
+  },
+  {
+    "id": "krillion-puffer-party",
+    "name": "Puffer Party (Krillion)",
+    "url": "https://krillion.io/party",
+    "publisher": "Krillion (same developer)",
+    "category": "misc",
+    "description": "Krillion's real-time multiplayer mode, described in-game as 'basically hot potato but for krillion'.",
+    "cadence": "unlimited",
+    "paywall": "Free. Joining passes a Cloudflare Turnstile check; some admin features need an account.",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Not a daily puzzle: there is no reset. Play it any time.",
+      "confidence": "high",
+      "source": "krillion.io nav: href '/party' labelled 'Puffer Party'; promo copy in the JS bundle."
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": false,
+    "sources": [
+      "https://krillion.io/party"
+    ],
+    "notes": "The user's 'Puffer Party'. It is a mode inside Krillion, not a separate daily game. Show it as a link on the Krillion card, not as its own trackable card. The bundle has a 'PARTY_PAUSED_MESSAGE' flag, so the mode can go offline at times. reset.type is a placeholder; treat cadence 'unlimited' as 'no reset'."
+  },
+  {
+    "id": "noillirk",
+    "name": "Noillirk (moving to Crowdict)",
+    "url": "https://noillirk.com",
+    "publisher": "Crowdict (noillirk.com says it 'moves to crowdict.com by Dec 31'). Has an iPhone app.",
+    "category": "misc",
+    "description": "Reverse Krillion ('krillion' spelled backwards): ten prompts, 30 seconds each, and you score by guessing the MOST common answer, Family-Feud style.",
+    "cadence": "daily",
+    "paywall": "Free, no account. Optional Google sign-in.",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Resets at the player's own local midnight; no single UTC instant.",
+      "confidence": "high",
+      "source": "JS assets/dates-*.js: today = local getFullYear/Month/Date; countdown = setHours(24,0,0,0) - now (local). The page says 'New questions at midnight'."
+    },
+    "numbering": {
+      "epoch": "2026-10-15",
+      "epochNumber": 1,
+      "verifiedExample": "Homepage showed 'Classic #62' on 2026-12-15 (fetched 23:53 UTC and again at 00:01 UTC).",
+      "confidence": "medium"
+    },
+    "share": {
+      "example": "Noillirk #62 · 🧍612/1,000\n🟢🟢🟡🟠🟢⚪🟢🟡🟢🟢\nCrowd whisperer · beat Sam 612–540\nnoillirk.com/c/k7Qm2x9A",
+      "headerRegex": "^Noillirk #([\\d,]+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://noillirk.com",
+      "https://www.hercampus.com/culture/games-like-krillion/"
+    ],
+    "notes": "The user's 'Noirillik' is almost certainly Noillirk: the same letters, and Noillirk links back to Krillion. Share format is from assets/share-*.js: 'Noillirk #N · 🧍<people>/<max>', then a circle row, then a title line, then a challenge link. 'Krillion-style' (rarest) mode shares 'Noillirk #N · Krillion-style · ★ pts'. Crowdict runs several dailies (Classic, Marvel, Christmas, Music and others), and the domain moves to crowdict.com by end of December 2026. Store both domains. No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  },
+  {
+    "id": "filmlink",
+    "name": "FilmLink",
+    "url": "https://www.filmlink.io",
+    "publisher": "Indie, London (HN user danore2). Official launch 2026-02-25.",
+    "category": "movies",
+    "description": "The Wiki Game for movies: get from a start film to a target film by clicking through shared cast and crew (Movie → Actor → Movie…). There is a daily leaderboard and a multiplayer race mode.",
+    "cadence": "daily",
+    "paywall": "Free. Optional account.",
+    "reset": {
+      "type": "fixed",
+      "tz": "Etc/UTC",
+      "localTime": "00:00",
+      "utcNote": "00:00 UTC every day, with no DST. That is 19:00 EST / 20:00 EDT in New York and 05:30 IST.",
+      "confidence": "high",
+      "source": "JS bundle: getClientDateKey() uses new Date(Date.now()+60000*offset) with offset Number('0'), then getUTCFullYear/Month/Date, so the daily key is the UTC date. Dates are formatted with timeZone:'UTC'."
+    },
+    "numbering": null,
+    "share": {
+      "example": "FilmLink 🎬 Wed · Dec 16\n▶️🔗🔗🔗🎯\n3 links · ⏱️ 01:42\n\nPlay this puzzle: https://www.filmlink.io/daily?date=2026-12-16&ref=share",
+      "headerRegex": "^FilmLink(?: HARD)? 🎬 (\\w{3}) · (\\w{3} \\d{1,2})"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://www.filmlink.io",
+      "https://hnshowcase.com/post/47154056/filmlink-the-wiki-game-for-movies-daily-puzzle-and-multiplay",
+      "https://www.startuphub.ai/startups/film-link"
+    ],
+    "notes": "The user's 'Film Link'. Strong match: it is the 'Wiki Game Daily' idea for films, and the user listed Wiki Game Daily alongside it. Puzzles are keyed by date (yyyy-mm-dd), not by number. A Hard Mode exists (/daily/hard) with share header 'FilmLink HARD 🎬 …'. The bundle skips 2026-08-23 (outage day) when counting streaks. Close alternatives: Typecasted, Movie to Movie, Linked, Plot Thread. No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  },
+  {
+    "id": "framed",
+    "name": "Framed",
+    "url": "https://framed.wtf",
+    "publisher": "framed.wtf (indie; same team runs Episode, Spots and Plotwords)",
+    "category": "movies",
+    "description": "Guess the movie from up to six stills; each wrong guess reveals another frame.",
+    "cadence": "daily",
+    "paywall": "Free, no account.",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Resets at the player's own local midnight; no single UTC instant.",
+      "confidence": "high",
+      "source": "JS bundle: countdown = new Date().setHours(24,0,0,0) - now. Day number = dayjs().diff(dayjs('2022-03-12'),'days')+1, in local time."
+    },
+    "numbering": {
+      "epoch": "2022-03-12",
+      "epochNumber": 1,
+      "verifiedExample": "Code epoch: daily '2022-03-12' (#1), so 2026-12-16 = #1741. Side modes have their own #1: one-frame 2024-12-03, titleshot 2025-06-05, poster 2025-07-25.",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Framed #1741\n🎥 🟥 🟥 🟩 ⬛ ⬛ ⬛\n\nhttps://framed.wtf",
+      "headerRegex": "^Framed(?: - (?:One Frame|Title Shot|Poster) Challenge)? #(\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://framed.wtf"
+    ],
+    "notes": "Exact share builder from the bundle: `${title} #${day}\\n🎥 ${squares}\\n\\n${url}`. Side modes are One Frame, Title Shot and Poster; each has a separate header and URL. No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  },
+  {
+    "id": "episode",
+    "name": "Episode",
+    "url": "https://episode.wtf",
+    "publisher": "framed.wtf team",
+    "category": "movies",
+    "description": "Weekly 'Framed' for TV: guess the show from stills.",
+    "cadence": "weekly",
+    "paywall": "Free.",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "WEEKLY: resets at local midnight going into Monday. The countdown targets the next Monday 00:00 in the player's timezone.",
+      "confidence": "high",
+      "source": "JS bundle: s() = dayjs().add(days until next Monday).hour(0) - now. Week number = floor(diff(dayjs('2022-09-05'),'days')/7)+1."
+    },
+    "numbering": {
+      "epoch": "2022-09-05",
+      "epochNumber": 1,
+      "verifiedExample": "Weekly. Code: week = floor(days since 2022-09-05 / 7) + 1, so the week containing 2026-12-16 is #224.",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Episode #224\n📺 🟥 🟩 ⬛ ⬛ ⬛ ⬛\n\nhttps://episode.wtf",
+      "headerRegex": "^Episode #(\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://episode.wtf"
+    ],
+    "notes": "The app must support a weekly cadence (Monday 00:00 local). The share format is assumed to match Framed (same codebase); it was not seen verbatim. No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  },
+  {
+    "id": "moviedle",
+    "name": "Moviedle",
+    "url": "https://moviedle.xyz",
+    "publisher": "Original moviedle.app was by Jeremy Toeman / AugX Labs. moviedle.xyz is linked as a 'sister site' from Actorle's menu.",
+    "category": "movies",
+    "description": "A whole film compressed into a 1-second clip; each guess or skip makes the clip longer.",
+    "cadence": "daily",
+    "paywall": "Unknown (likely free).",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Resets at the player's own local midnight; no single UTC instant. (assumed)",
+      "confidence": "low",
+      "source": "Not verified: moviedle.xyz could not be fetched from this network (DNS answer 146.112.x.x, a Cisco Umbrella/OpenDNS block page; TLS failed). Actorle-family games use local midnight."
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": "unknown",
+    "sources": [
+      "https://actorle.com",
+      "https://www.nme.com/games/moviedle"
+    ],
+    "notes": "WARNING: moviedle.app (the original domain) now serves an Indonesian gambling spam page ('HOKI178 … Slot88'). Do NOT link it. Re-verify moviedle.xyz from another network before adding it."
+  },
+  {
+    "id": "actorle",
+    "name": "Actorle",
+    "url": "https://actorle.com",
+    "publisher": "Actorle (also runs actorle.tv and moviedle.xyz, and cross-promotes Box Office Game)",
+    "category": "movies",
+    "description": "Guess the actor from their masked filmography (titles hidden, with year, genre and rating shown); 8 tries.",
+    "cadence": "daily",
+    "paywall": "Free daily. 'Actorle Plus' paid subscription adds Expert/extra modes and custom puzzles.",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Resets at the player's own local midnight; no single UTC instant.",
+      "confidence": "medium",
+      "source": "JS bundle: countdown o() sets t.setHours(24,0,0,0) on a local Date and formats the diff. America/New_York appears only in the advertising-slot code."
+    },
+    "numbering": null,
+    "share": {
+      "example": "Actorle #1350: solved in 4/8",
+      "headerRegex": "^Actorle #(\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://actorle.com"
+    ],
+    "notes": "The share header pattern 'Actorle #N: solved in k/8' (or ': unsolved', optionally ', Cinephile mode') is from the /share route's og:title builder. The puzzle number comes from the server; epoch not confirmed. Many sub-games on the site (Advent of Movies, Fill The Grid, Storyboard, StarWords, Cinections). No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  },
+  {
+    "id": "box-office-game",
+    "name": "Box Office Game",
+    "url": "https://boxofficega.me",
+    "publisher": "Indie (idea from the Blank Check podcast; cross-linked with Actorle)",
+    "category": "movies",
+    "description": "Guess the top five films at the US domestic box office for a given historical weekend.",
+    "cadence": "daily",
+    "paywall": "Free.",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Resets at the player's own local midnight; no single UTC instant.",
+      "confidence": "medium",
+      "source": "JS bundle: today's key is dayjs().format('MM-DD-YYYY') in local time. The archive calendar starts 03/04/2022."
+    },
+    "numbering": null,
+    "share": {
+      "example": "boxofficega.me\n12-16-2026\n✅ 25\n❌ 0\n✅ 18\n✅ 22\n❌ 0",
+      "headerRegex": "^boxofficega\\.me\\s*$"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://boxofficega.me"
+    ],
+    "notes": "The share text starts with the bare domain line, then the date, then one line per film. Identified by date, not by number. No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  },
+  {
+    "id": "cinenerdle",
+    "name": "CineNerdle",
+    "url": "https://www.cinenerdle.app",
+    "publisher": "CineNerdle (indie). Cine2Nerdle (cinenerdle2.app) is its real-time 'movie linking battle' spin-off.",
+    "category": "movies",
+    "description": "Daily movie puzzles (the 4x4 tile-swap 'Assemble' and others) plus head-to-head film-linking battles.",
+    "cadence": "daily",
+    "paywall": "Free. Account needed for battles.",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "00:00",
+      "utcNote": "00:00 America/New_York = 05:00 UTC (EST, Nov-Mar) / 04:00 UTC (EDT, Mar-Nov).",
+      "confidence": "high",
+      "source": "Module assets/daycountDates-*.js: zone 'America/New_York', base '2023-03-14T00:00:00' = daycount 132; today = floor(now in ET startOf day - base) + 132."
+    },
+    "numbering": {
+      "epoch": "2023-03-14",
+      "epochNumber": 132,
+      "verifiedExample": "Code-derived: 2026-12-16 = daycount 1505. /api/puzzles/today returns daycount ids such as 'A92' for the Assemble type, so the numbering scheme varies by mode.",
+      "confidence": "medium"
+    },
+    "share": null,
+    "embeddable": true,
+    "sources": [
+      "https://www.cinenerdle.app",
+      "https://www.cinenerdle2.app"
+    ],
+    "notes": "The user may have meant 'Cine2Nerdle' when listing film games. Cine2Nerdle is mostly live multiplayer battles, not a once-a-day puzzle. Share format not captured. No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  },
+  {
+    "id": "plot-thread",
+    "name": "Plot Thread",
+    "url": "https://www.plotthread.com/plot-thread",
+    "publisher": "plotthread.com (indie)",
+    "category": "movies",
+    "description": "Connections for movies: sort 16 films into four groups of four by a hidden link (actor, director, plot).",
+    "cadence": "daily",
+    "paywall": "Free.",
+    "reset": {
+      "type": "fixed",
+      "tz": "Etc/UTC",
+      "localTime": "00:00",
+      "utcNote": "Probably 00:00 UTC: dates are displayed with timeZone:'UTC'.",
+      "confidence": "low",
+      "source": "JS bundle formats the puzzle date with toLocaleDateString(...,{timeZone:'UTC'}); the server decides which puzzle is current."
+    },
+    "numbering": null,
+    "share": {
+      "example": "Plot Thread\nDec 16, 2026\n🟩🟩🟩🟩\n🟨🟨🟥🟨\n🟨🟨🟨🟨",
+      "headerRegex": "^Plot Thread\\s*\\n(\\w{3} \\d{1,2}, \\d{4})"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://www.plotthread.com/plot-thread"
+    ],
+    "notes": "Share builder: 'Plot Thread\\n<date in UTC>\\n<rows>'. No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  },
+  {
+    "id": "bandle",
+    "name": "Bandle",
+    "url": "https://bandle.app",
+    "publisher": "Johann Levy (Bandle)",
+    "category": "music",
+    "description": "Guess the song as it is built up one instrument track at a time (drums, bass, …); 6 tries.",
+    "cadence": "daily",
+    "paywall": "Free on web. iOS/Android apps.",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Resets at the player's own local midnight; no single UTC instant.",
+      "confidence": "high",
+      "source": "JS bundle useMsToMidnight(): new Date(y,m-1,d).setHours(24,0,0,0) - now (local). A guide site also says 'midnight local time'."
+    },
+    "numbering": {
+      "epoch": "2022-08-18",
+      "epochNumber": 1,
+      "verifiedExample": "Bandle #1446 = 2026-08-02 (allthings.how guide title), which gives 2026-12-16 ≈ #1582. Not checked against the live site.",
+      "confidence": "medium"
+    },
+    "share": {
+      "example": "Bandle #1582 3/5\n⬛🟥🟩\n…",
+      "headerRegex": "^Bandle #(\\d+) (\\d|x)/(\\d)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://bandle.app",
+      "https://allthings.how/bandle-1446-hints-and-answer-for/",
+      "https://online.berklee.edu/takenote/bandle-creator-johann-levy-on-the-music-quiz-100k-daily-players-love/"
+    ],
+    "notes": "Share header from the bundle: `Bandle #${id} ${step|x}/${instruments}`. The site sends X-Frame-Options DENY and frame-ancestors 'none', so it cannot be iframed."
+  },
+  {
+    "id": "songless",
+    "name": "Songless",
+    "url": "https://lessgames.com/songless",
+    "publisher": "Less Games (lessgames.com / less.gg; also Clueless and More Or Less)",
+    "category": "music",
+    "description": "Heardle successor: name the song from a clip that gets longer with each guess.",
+    "cadence": "daily",
+    "paywall": "Free.",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "00:00",
+      "utcNote": "00:00 America/New_York = 05:00 UTC (EST, Nov-Mar) / 04:00 UTC (EDT, Mar-Nov).",
+      "confidence": "high",
+      "source": "JS bundle: SESSION_TIMEZONE = 'America/New_York'; getServerDateTime() converts now to ET; reset = setHours(24) on that ET time."
+    },
+    "numbering": null,
+    "share": {
+      "example": "I found the Pop song in 4 seconds 😎 [Songless #612]",
+      "headerRegex": "\\[Songless #(\\d+)\\]|^Songless #(\\d+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://lessgames.com/songless"
+    ],
+    "notes": "The number appears at the END of the single-game share ('… [Songless #N]'). Multi-category shares start with 'Songless #N'. Sends X-Frame-Options SAMEORIGIN. Sister dailies on the same site: Clueless and More Or Less."
+  },
+  {
+    "id": "spotle",
+    "name": "Spotle",
+    "url": "https://spotle.io",
+    "publisher": "Flatwhite Studios",
+    "category": "music",
+    "description": "Guess the music artist in 10 tries using clues: debut year, group size, monthly-listener rank, gender, genre and country.",
+    "cadence": "daily",
+    "paywall": "Free.",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "00:00",
+      "utcNote": "00:00 America/New_York = 05:00 UTC (EST, Nov-Mar) / 04:00 UTC (EDT, Mar-Nov).",
+      "confidence": "high",
+      "source": "SvelteKit bundle: dayjs.tz.setDefault('America/New_York'); countdown to startOf('day')+1 in ET."
+    },
+    "numbering": {
+      "epoch": "2022-04-30",
+      "epochNumber": 1,
+      "verifiedExample": "Spotle #1336 = 2025-12-25 (techwiser guide) gives #1 = 2022-04-30, which matches the constant '2022-04-30' in the bundle. 2026-12-16 = #1692.",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Spotle.io #1692\n\n📅👥📈🚻💽🌎\n🟨⬜🟩🟩⬜🟨\n🟩🟩🟩🟩🟩🟩",
+      "headerRegex": "^Spotle\\.io #(\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://spotle.io",
+      "https://techwiser.com/spotle-answer-hints-today-1336-december-25-2025/"
+    ],
+    "notes": "There is also 'Spotle Movies' (a film variant, per ggrecon). No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  },
+  {
+    "id": "lyricle",
+    "name": "Lyricle",
+    "url": "https://www.lyricle.app",
+    "publisher": "lyricle.app (indie)",
+    "category": "music",
+    "description": "Guess the song from its lyrics, revealed one line at a time. Genre, decade and artist variants.",
+    "cadence": "daily",
+    "paywall": "Free.",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Local midnight as of the epoch date (computed as epoch + n×24h from new Date('April 24, 2022') local). Under DST the reset can be off by one hour, e.g. 23:00 local in winter for US/EU users.",
+      "confidence": "medium",
+      "source": "JS bundle: config epoch:'April 24, 2022'; solutionIndex = floor((Date.now() - new Date(epoch))/864e5); tomorrow = epoch + (index+1)*864e5."
+    },
+    "numbering": {
+      "epoch": "2022-04-24",
+      "epochNumber": 0,
+      "verifiedExample": "Index is 0-based from 2022-04-24. Whether the shared '#N' is the index or index+1 was not confirmed.",
+      "confidence": "low"
+    },
+    "share": {
+      "example": "#Lyricle #1697\n\n🟥🟥🟩⬜⬜⬜\n\nGuess the song by lyrics in this fun, daily challenge!\n\nhttps://www.lyricle.app",
+      "headerRegex": "^#Lyricle(?: (\\w+))?(?: #(\\d+))?"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://www.lyricle.app"
+    ],
+    "notes": "Sends X-Frame-Options SAMEORIGIN. Variant epochs: genres and decades 2022-08-04, artists 2022-08-31."
+  },
+  {
+    "id": "poeltl",
+    "name": "Poeltl",
+    "url": "https://poeltl.nbpa.com",
+    "publisher": "NBPA (National Basketball Players Association); created by Gabe Danon",
+    "category": "sports",
+    "description": "Guess the mystery NBA player in 8 tries using team, conference, division, position, height, age and jersey number.",
+    "cadence": "daily",
+    "paywall": "Free.",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "00:00",
+      "utcNote": "00:00 America/New_York = 05:00 UTC (EST, Nov-Mar) / 04:00 UTC (EDT, Mar-Nov).",
+      "confidence": "high",
+      "source": "Site meta description: 'New mystery players every day at midnight EST!'. Check: still #1755 (2026-12-15) at 00:01 UTC, so it is not a UTC reset."
+    },
+    "numbering": {
+      "epoch": "2022-02-25",
+      "epochNumber": 1,
+      "verifiedExample": "Landing page ServerProps gameNumber 1755 with 'Play 2026-12-15 No. 1755' (fetched 2026-12-15 23:53 UTC). 2026-12-16 = #1756.",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Poeltl 1756 - 4/8",
+      "headerRegex": "Poeltl #?\\s?(\\d+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://poeltl.nbpa.com/landing-page"
+    ],
+    "notes": "Moved from poeltl.dunk.town (still up) to poeltl.nbpa.com; the root redirects to /landing-page. Share format not seen; the regex is a loose guess. Sends X-Frame-Options DENY."
+  },
+  {
+    "id": "immaculate-grid",
+    "name": "Immaculate Grid (MLB)",
+    "url": "https://www.sports-reference.com/immaculate-grid/",
+    "publisher": "Sports Reference",
+    "category": "sports",
+    "description": "3x3 sports trivia grid: name a player who fits each row-and-column pair (team × team, team × stat). Rarer answers earn a better 'rarity' score.",
+    "cadence": "daily",
+    "paywall": "Free.",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "06:00",
+      "utcNote": "06:00 America/New_York = 11:00 UTC (EST) / 10:00 UTC (EDT). Note that this is NOT midnight.",
+      "confidence": "medium",
+      "source": "Search summary of the official Sports Reference hockey and football Immaculate Grid pages: 'new grid every day at 6:00am ET'. Assumed to be the same for MLB. Could not fetch directly (Cloudflare challenge)."
+    },
+    "numbering": {
+      "epoch": "2023-04-04",
+      "epochNumber": 1,
+      "verifiedExample": "Baseball-Reference Bullpen says it began 2023-04-04. One grid per day gives 2026-12-16 ≈ #1353. Not verified against a live grid.",
+      "confidence": "low"
+    },
+    "share": {
+      "example": "⚾ Immaculate Grid 1353 6/9:\nRarity: 412\n🟩🟩⬜\n🟩⬜🟩\n🟩🟩⬜",
+      "headerRegex": "Immaculate (?:Grid|Football|Hockey|Basketball)[^\\d]*(\\d+) (\\d)/9"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://www.sports-reference.com/immaculate-grid/hockey",
+      "https://www.sports-reference.com/immaculate-grid/football",
+      "https://www.baseball-reference.com/bullpen/Immaculate_Grid"
+    ],
+    "notes": "immaculategrid.com now 301-redirects to sports-reference.com/immaculate-grid/. NFL, NBA, NHL and soccer grids also exist at /immaculate-grid/<sport>. The share format is from memory (low confidence). The domain sits behind a Cloudflare bot challenge and sends X-Frame-Options SAMEORIGIN."
+  },
+  {
+    "id": "guess-the-game",
+    "name": "GuessThe.Game",
+    "url": "https://guessthe.game",
+    "publisher": "GuessThe.Game (indie; also GuessThe.Audio, game-cover and 'poorly described' variants)",
+    "category": "video-games",
+    "description": "Guess the video game from up to six screenshots.",
+    "cadence": "daily",
+    "paywall": "Free.",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Resets at the player's own local midnight; no single UTC instant.",
+      "confidence": "high",
+      "source": "JS bundle: puzzle_start_date = new Date('5/15/2022') (local); num_days_from_start_date = ceil((now - start)/864e5)."
+    },
+    "numbering": {
+      "epoch": "2022-05-15",
+      "epochNumber": 1,
+      "verifiedExample": "Code-derived: 2026-12-16 = #1677.",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "#GuessTheGame #1677\n\n🎮 🟥 🟥 🟩 ⬜ ⬜ ⬜\n\n#ScreenshotSleuth\nhttps://guessthe.game/p/1677",
+      "headerRegex": "^#GuessTheGame #(\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://guessthe.game"
+    ],
+    "notes": "clipboard_tag '#GuessTheGame'. Variants have their own tags, e.g. '#GuessTheGameQuest'. Using ceil() with a local epoch can be off by one around DST changes. No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  },
+  {
+    "id": "gamedle",
+    "name": "Gamedle",
+    "url": "https://www.gamedle.wtf",
+    "publisher": "gamedle.wtf (indie)",
+    "category": "video-games",
+    "description": "Guess the video game from a pixelated cover, artwork, a character or keywords. Several daily modes, plus weekly and unlimited.",
+    "cadence": "daily",
+    "paywall": "Free. Optional account.",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/Sao_Paulo",
+      "localTime": "00:00",
+      "utcNote": "≈03:00 UTC (00:00 at UTC-3, which has no DST). Brazil/Argentina midnight is the likely anchor. Inferred from the server timer.",
+      "confidence": "medium",
+      "source": "The server endpoint https://www.gamedle.wtf/remainingTime returned '3:3' at 23:56 UTC and '2:58' at 00:01 UTC (2026-12-15/16), so the reset falls at ≈03:00 UTC."
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": false,
+    "sources": [
+      "https://www.gamedle.wtf",
+      "https://www.gamedle.wtf/remainingTime"
+    ],
+    "notes": "The app can poll /remainingTime (it returns 'H:M' as plain text) instead of hard-coding the reset. Re-check during southern-hemisphere summer: if the reset moves, the anchor is not UTC-3. Sends X-Frame-Options SAMEORIGIN."
+  },
+  {
+    "id": "loldle",
+    "name": "LoLdle",
+    "url": "https://loldle.net",
+    "publisher": "LoLdle team (same operator and engine as Smashdle and Pokédle)",
+    "category": "video-games",
+    "description": "League of Legends daily: guess the champion from Classic attributes, a quote, an ability, emoji and splash art.",
+    "cadence": "daily",
+    "paywall": "Free.",
+    "reset": {
+      "type": "fixed",
+      "tz": "Etc/GMT-2",
+      "localTime": "00:00",
+      "utcNote": "Two regional resets with fixed offsets and no DST. EUROPE = midnight UTC+2 = 22:00 UTC. AMERICA = midnight UTC-6 = 06:00 UTC. The site picks whichever offset is nearer the browser's offset, and the user can switch.",
+      "confidence": "high",
+      "source": "JS bundle class: Europe {explanation:'(Midnight at UTC+2)'} vs America {'(Midnight at UTC-6)'}, chosen by comparing getTimezoneOffset() to -2 and +6."
+    },
+    "numbering": {
+      "epoch": "2022-07-08",
+      "epochNumber": 1,
+      "verifiedExample": "Sportskeeda: LoLdle #1246 = 2025-12-04, which gives 2026-12-16 ≈ #1623. Dot Esports listed Americas #1573 / Europe #1572 for 2026-10-26, so the number differs by region around the reset.",
+      "confidence": "medium"
+    },
+    "share": {
+      "example": "I found #LoLdle champion #1623 in 3 tries 🟩🟩🟥🟨…",
+      "headerRegex": "#LoLdle champion #(\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://loldle.net",
+      "https://dotesports.com/league-of-legends/guides/loldle-answers-today",
+      "https://widgets.sportskeeda.com/esports/en-garde-league-legends-loldle-answers-1246-thursday-december-4-2025"
+    ],
+    "notes": "The app needs a per-user 'region' choice for this family. Etc/GMT-2 is the IANA name for a fixed UTC+2 (POSIX sign is inverted); the America variant is Etc/GMT+6. No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  },
+  {
+    "id": "smashdle",
+    "name": "Smashdle",
+    "url": "https://smashdle.net",
+    "publisher": "LoLdle team",
+    "category": "video-games",
+    "description": "Super Smash Bros. version of LoLdle: guess the fighter.",
+    "cadence": "daily",
+    "paywall": "Free.",
+    "reset": {
+      "type": "fixed",
+      "tz": "Etc/GMT-2",
+      "localTime": "00:00",
+      "utcNote": "Same as LoLdle: Europe 22:00 UTC or America 06:00 UTC, fixed offsets.",
+      "confidence": "high",
+      "source": "JS i18n strings 'timezone.europe.explanation: (Midnight at UTC+2)' and the America equivalent; same engine as LoLdle."
+    },
+    "numbering": null,
+    "share": {
+      "example": "I found #Smashdle character #512 in 4 tries …",
+      "headerRegex": "#Smashdle character #(\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://smashdle.net"
+    ],
+    "notes": "No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  },
+  {
+    "id": "pokedle",
+    "name": "Pokédle",
+    "url": "https://pokedle.net",
+    "publisher": "LoLdle team",
+    "category": "video-games",
+    "description": "Pokémon version of LoLdle: Classic attributes, card, description and silhouette modes.",
+    "cadence": "daily",
+    "paywall": "Free.",
+    "reset": {
+      "type": "fixed",
+      "tz": "Etc/GMT-2",
+      "localTime": "00:00",
+      "utcNote": "Same as LoLdle: Europe 22:00 UTC or America 06:00 UTC, fixed offsets.",
+      "confidence": "high",
+      "source": "JS i18n 'timezone.europe.explanation' = '(Midnight at UTC+2)'; same engine as LoLdle."
+    },
+    "numbering": null,
+    "share": {
+      "example": "I found #Pokédle pokémon #820 in 5 tries …",
+      "headerRegex": "#Pok[ée]dle pok[ée]mon #(\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://pokedle.net"
+    ],
+    "notes": "No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  },
+  {
+    "id": "squirdle",
+    "name": "Squirdle",
+    "url": "https://squirdle.fireblend.com/daily.html",
+    "publisher": "Fireblend (Sergio Morales)",
+    "category": "video-games",
+    "description": "Pokémon Wordle: guess the Pokémon from generation, type, height and weight arrows.",
+    "cadence": "daily",
+    "paywall": "Free.",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Resets at the player's own local midnight; no single UTC instant.",
+      "confidence": "high",
+      "source": "scripts/utils.js getLocalDateDay() = local date as ISO, used as the key into data/daily.json."
+    },
+    "numbering": {
+      "epoch": "2022-01-12",
+      "epochNumber": 1,
+      "verifiedExample": "data/daily.json maps '2026-12-16' → day 1800, so the extrapolated #1 is 2022-01-12. The JSON itself starts at 2023-03-05.",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Squirdle Daily 1800 - 4/8\n🔽🟨❌❌✅\n✅✅✅✅✅",
+      "headerRegex": "^Squirdle Daily (\\d+) - (\\d|X)/(\\d)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://squirdle.fireblend.com/daily.html",
+      "https://squirdle.fireblend.com/scripts/game.js"
+    ],
+    "notes": "daily.json contains future answers through 2028; never show them (spoilers). No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  },
+  {
+    "id": "cosmillion",
+    "name": "Cosmillion",
+    "url": "https://cosmillion.com",
+    "publisher": "Indie (Krillion-like; has a German edition)",
+    "category": "misc",
+    "description": "Space-themed Krillion: seven prompts, rarer answers launch your rocket higher.",
+    "cadence": "daily",
+    "paywall": "Free.",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "00:00",
+      "utcNote": "00:00 America/New_York = 05:00 UTC (EST, Nov-Mar) / 04:00 UTC (EDT, Mar-Nov). (For days 1–27 at launch it reset at 18:30 UTC. Since day 28, 2026-11-11, it resets at ET midnight. The German edition resets at 00:00 Europe/Berlin.)",
+      "confidence": "high",
+      "source": "JS bundle: h = Date.UTC(2026,9,15,18,30) (launch). g(e) for e≥28 = 00:00 ET of that date. N() = 28 + days since w(28)='2026-11-11' in ET. German edition: k='2026-11-11' in Europe/Berlin."
+    },
+    "numbering": {
+      "epoch": "2026-11-11",
+      "epochNumber": 28,
+      "verifiedExample": "Code-derived: 2026-12-16 = #63.",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Cosmillion #63 …",
+      "headerRegex": "^(?:Cosmillion|COSMILLION)(?: DE)? #(\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://cosmillion.com",
+      "https://www.hercampus.com/culture/games-like-krillion/"
+    ],
+    "notes": "Share format: `${name} #${day} …`, where name is the site name ('COSMILLION' in the JSON-LD), so the regex accepts both casings. No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  },
+  {
+    "id": "costcodle",
+    "name": "Costcodle",
+    "url": "https://costcodle.com",
+    "publisher": "Indie",
+    "category": "misc",
+    "description": "Price is Right meets Wordle: guess a Costco product's price within 6 tries using higher/lower arrows.",
+    "cadence": "daily",
+    "paywall": "Free.",
+    "reset": {
+      "type": "local-midnight",
+      "tz": null,
+      "localTime": "00:00",
+      "utcNote": "Resets at the player's own local midnight; no single UTC instant.",
+      "confidence": "high",
+      "source": "JS: getGameNumber() builds a UTC timestamp from local getFullYear/Month/Date and compares it with COSTCODLE_EPOCH_UTC = Date.UTC(2023,8,21), +2."
+    },
+    "numbering": {
+      "epoch": "2023-09-21",
+      "epochNumber": 2,
+      "verifiedExample": "Code: #N = days since 2023-09-21 (local date) + 2, so 2026-12-16 = #1184.",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Costcodle Classic #1184 3/6\n⬆️🟥\n⬇️🟨\n✅\n\nPlay now at https://www.costcodle.com",
+      "headerRegex": "^Costcodle(?: Classic| Checkout)? #(\\d+) ([1-6X])/6"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://costcodle.com"
+    ],
+    "notes": "There is a newer 'Checkout' mode with its own numbering (CHECKOUT_LAUNCH_GAME offset). No X-Frame-Options/frame-ancestors header seen (curl -sI, 2026-12-15), so framing is technically allowed. Inside an iframe, localStorage is third-party-partitioned in modern browsers: progress/streaks will NOT carry over to the site opened in its own tab, so open-in-new-tab is the better default."
+  }
+]

@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QuestLog
 
-## Getting Started
+A pixel-art board for the daily web games you play: Wordle, Connections, Krillion, Globle and many more. Clear your quests, watch each game's countdown to its next puzzle, and compare with the others on the leaderboard.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev    # http://localhost:3000
+npm test
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Two modes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Local mode** (no settings): no sign-in. Players and progress stay in this browser.
+- **Sync mode** (Supabase + Google sign-in): progress follows you across devices. One admin adds players and links each one to a Google email.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Setting up Supabase, Google sign-in and a free Vercel deployment is covered in [docs/DEPLOY.md](docs/DEPLOY.md).
 
-## Learn More
+## What's in it
 
-To learn more about Next.js, take a look at the following resources:
+- **Board:** your favourite games (tap a heart to add or remove one) or the whole catalog, as cards or a list, with search, filters and sorting. Each game shows a countdown to its next puzzle, its puzzle number where known, and your streak (in weeks for weekly games).
+- **Clearing a quest:**
+  - press **Play**, and when you come back QuestLog asks whether you cleared it;
+  - or paste the game's share text, which is logged under the day that puzzle belongs to;
+  - or tick it by hand.
+- **Leaderboard** (`/leaderboard`): points and streaks for every player.
+- **Admin** (`/admin`): add, rename, restyle and delete players, link emails, and export or import a backup.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where things live
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/app/              pages (welcome, board, leaderboard, admin), API routes, sign-in routes
+src/components/       UI
+src/lib/              store, reset-time math, streaks, share-text parser, server code
+src/data/games.ts     generated catalog, do not edit
+supabase/schema.sql   database
+tests/                node:test tests
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To change a game, edit `docs/research/games-*.json` or the overrides in `scripts/build-catalog.mjs`, then run `node scripts/build-catalog.mjs`.

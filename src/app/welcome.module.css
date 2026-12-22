@@ -1,0 +1,174 @@
+/* Keyframes for the welcome screen. All motion is transform-only and stepped for the pixel feel.
+   The global prefers-reduced-motion rule in globals.css collapses these to a single instant frame. */
+
+/* Sprite filmstrip: frames sit side by side, the group slides one slot per step. */
+@keyframes strip {
+  to {
+    transform: translateX(var(--end));
+  }
+}
+.strip {
+  animation-name: strip;
+  animation-iteration-count: infinite;
+}
+
+/* Title letters: drop in on load (outer span), hop on hover/tap (inner span). */
+@keyframes letterIn {
+  0% {
+    transform: translateY(-90px);
+  }
+  40% {
+    transform: translateY(0);
+  }
+  55% {
+    transform: translateY(-18px);
+  }
+  70% {
+    transform: translateY(0);
+  }
+  82% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes letterHop {
+  0% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-18px) rotate(-5deg);
+  }
+  70% {
+    transform: translateY(3px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.letter {
+  display: inline-block;
+  animation: letterIn 800ms steps(10) both;
+  animation-delay: var(--d, 0ms);
+  cursor: default;
+}
+.letterInner {
+  display: inline-block;
+}
+.letter:hover .letterInner {
+  animation: letterHop 420ms steps(7);
+}
+
+/* Starter-games marquee. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marqueeWrap {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marqueeWrap:hover .marquee {
+  animation-play-state: paused;
+}
+
+/* Player cards. */
+@keyframes dance {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-10px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-10px) rotate(6deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+.dance {
+  animation: dance 640ms steps(8) infinite;
+}
+
+/* Chosen player: the character stays in its water window and does a quick happy spin-jump.
+   Targets the sprite <svg> inside the card's AvatarStage (the only svg in it). */
+@keyframes cheer {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-14px) rotate(-12deg);
+  }
+  60% {
+    transform: translateY(-14px) rotate(360deg) scale(1.12);
+  }
+  100% {
+    transform: translateY(0) rotate(360deg) scale(1);
+  }
+}
+.celebrate svg {
+  animation: cheer 440ms steps(11) both;
+}
+
+@keyframes readyPop {
+  0% {
+    transform: scale(0.5);
+  }
+  50% {
+    transform: scale(1.18) rotate(-3deg);
+  }
+  100% {
+    transform: scale(1) rotate(-3deg);
+  }
+}
+.ready {
+  animation: readyPop 300ms steps(5) both;
+}
+
+@keyframes flash {
+  0% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.flash {
+  animation: flash 360ms steps(4) both;
+}
+
+/* Night mode: keep keyboard focus rings visible on the dark sea (title + player select). */
+.night :global(.pixel-btn:focus-visible),
+.night :global(.pixel-focus:focus-visible) {
+  outline-color: #ffd166;
+}
+.night :global(.pixel-btn) {
+  /* hairline light edge so the abyss-coloured borders still read against the navy sea */
+  outline: 1px solid rgb(238 249 248 / 0.35);
+  outline-offset: 4px;
+}
+.night :global(.pixel-btn:focus-visible) {
+  outline: 3px dashed #ffd166;
+  outline-offset: 6px;
+}
+
+/* New-player name field: a visible focus ring in day and night (the field sits on a sand card, so abyss reads in both). */
+.field {
+  outline: none;
+}
+.field:focus-visible {
+  outline: 3px dashed #0e2a33;
+  outline-offset: 3px;
+}

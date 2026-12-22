@@ -1,0 +1,1177 @@
+[
+  {
+    "id": "nyt-wordle",
+    "name": "Wordle",
+    "url": "https://www.nytimes.com/games/wordle/index.html",
+    "publisher": "The New York Times",
+    "category": "word",
+    "description": "Guess the hidden five-letter word in six tries using green/yellow/grey letter feedback.",
+    "cadence": "daily",
+    "paywall": "Free (NYT account optional for stats sync; archive is subscriber-only)",
+    "reset": {
+      "type": "local-midnight",
+      "utcNote": "Midnight in the player's own time zone.",
+      "confidence": "high",
+      "source": "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/24611727334932-Wordle"
+    },
+    "numbering": {
+      "epoch": "2021-06-19",
+      "epochNumber": 0,
+      "verifiedExample": "#1999 = 2026-12-09 (QUIET), #2004 = 2026-12-14 (tryhardguides / nerdschalk); formula gives #2006 for 2026-12-16",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Wordle 2,006 4/6\n\n⬛🟨⬛⬛⬛\n🟩🟩⬛⬛🟨\n🟩🟩🟩⬛🟩\n🟩🟩🟩🟩🟩",
+      "headerRegex": "^Wordle ([\\d,]+) ([1-6X])/6(\\*?)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/24611727334932-Wordle",
+      "https://tryhardguides.com/wordle-1999-answer/"
+    ],
+    "notes": "Number uses a thousands comma since #1,000. '*' after score = hard mode. X-Frame-Options: DENY."
+  },
+  {
+    "id": "nyt-connections",
+    "name": "Connections",
+    "url": "https://www.nytimes.com/games/connections",
+    "publisher": "The New York Times",
+    "category": "word",
+    "description": "Sort 16 words into four hidden groups of four; four mistakes allowed.",
+    "cadence": "daily",
+    "paywall": "Free (archive subscriber-only)",
+    "reset": {
+      "type": "local-midnight",
+      "utcNote": "Midnight in the player's own time zone.",
+      "confidence": "high",
+      "source": "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/28525912587924-Connections"
+    },
+    "numbering": {
+      "epoch": "2023-06-12",
+      "epochNumber": 1,
+      "verifiedExample": "#1279 = 2026-12-11, #1275 = 2026-12-07 (analyticsinsight / nerdschalk); formula gives #1284 for 2026-12-16",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Connections\nPuzzle #1,284\n🟨🟨🟨🟨\n🟩🟦🟩🟩\n🟩🟩🟩🟩\n🟦🟦🟦🟦\n🟪🟪🟪🟪",
+      "headerRegex": "Connections\\s*\\n?\\s*Puzzle #([\\d,]+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/28525912587924-Connections",
+      "https://www.analyticsinsight.net/amp/story/games/connections/nyt-connections-hints-answers-for-december-11-2026-puzzle-1279"
+    ],
+    "notes": "Help center confirms archive starts June 12, 2023 (= #1). Header is two lines ('Connections' then 'Puzzle #N'); comma in number is likely above 999 - regex tolerates both. Must not confuse with 'Connections: Sports Edition'."
+  },
+  {
+    "id": "nyt-strands",
+    "name": "Strands",
+    "url": "https://www.nytimes.com/games/strands",
+    "publisher": "The New York Times",
+    "category": "word",
+    "description": "Themed word search on a 6x8 letter grid; find all theme words plus the board-spanning 'spangram'.",
+    "cadence": "daily",
+    "paywall": "Free",
+    "reset": {
+      "type": "local-midnight",
+      "utcNote": "Midnight in the player's own time zone.",
+      "confidence": "high",
+      "source": "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/28214352967700-Strands"
+    },
+    "numbering": {
+      "epoch": "2024-03-04",
+      "epochNumber": 1,
+      "verifiedExample": "#1011 = 2026-12-09, #1012 = 2026-12-10, #1016 = 2026-12-14 (pcguide / analyticsinsight / nerdschalk); formula gives #1018 for 2026-12-16",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Strands #1,018\n“Keep on the sunny side”\n🔵🔵🟡🔵\n💡🔵🔵",
+      "headerRegex": "^Strands #([\\d,]+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/28214352967700-Strands",
+      "https://www.pcguide.com/news/todays-nyt-strands-answers-clues-and-hints-for-december-9-puzzle-1011/"
+    ],
+    "notes": "Strands passed #1,000 on 2026-11-29; whether the share text inserts a comma is unverified, regex tolerates it. 💡 = hint used, 🟡 = spangram."
+  },
+  {
+    "id": "nyt-spelling-bee",
+    "name": "Spelling Bee",
+    "url": "https://www.nytimes.com/puzzles/spelling-bee",
+    "publisher": "The New York Times",
+    "category": "word",
+    "description": "Make as many 4+ letter words as possible from seven letters, always using the centre letter; ranks up to Genius/Queen Bee.",
+    "cadence": "daily",
+    "paywall": "Partial: non-subscribers get a limited free play; full game, past puzzles and answers need NYT Games/All Access",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "03:00",
+      "utcNote": "03:00 ET = 08:00 UTC (EST) / 07:00 UTC (EDT). Same instant worldwide.",
+      "confidence": "high",
+      "source": "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/23675493312404-Spelling-Bee"
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": false,
+    "sources": [
+      "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/23675493312404-Spelling-Bee",
+      "https://beebom.com/puzzle/nyt-games-reset-time-guide/"
+    ],
+    "notes": "Help center literally says '3 a.m. EST'; assume NYT means Eastern local time year-round (America/New_York, DST-aware). No puzzle number. No widely-standard text share - rely on manual tick."
+  },
+  {
+    "id": "nyt-letter-boxed",
+    "name": "Letter Boxed",
+    "url": "https://www.nytimes.com/puzzles/letter-boxed",
+    "publisher": "The New York Times",
+    "category": "word",
+    "description": "Chain words using letters around a square (no two consecutive letters from the same side) until all 12 letters are used.",
+    "cadence": "daily",
+    "paywall": "Subscriber (NYT Games / All Access / Home Delivery)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "03:00",
+      "utcNote": "03:00 ET = 08:00 UTC (EST) / 07:00 UTC (EDT).",
+      "confidence": "high",
+      "source": "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/28527193547028-Letter-Boxed"
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": false,
+    "sources": [
+      "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/28527193547028-Letter-Boxed",
+      "https://beebom.com/puzzle/nyt-games-reset-time-guide/"
+    ],
+    "notes": "No puzzle number; no reliable share header."
+  },
+  {
+    "id": "nyt-mini",
+    "name": "The Mini Crossword",
+    "url": "https://www.nytimes.com/crosswords/game/mini",
+    "publisher": "The New York Times",
+    "category": "word",
+    "description": "A 5x5-ish crossword that takes a minute or two.",
+    "cadence": "daily",
+    "paywall": "Help center now lists it as available to subscribers with Games access; historically free - treat as possibly paywalled",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "22:00",
+      "utcNote": "Evening-before release: Tue-Sat puzzles at 22:00 ET the previous day (03:00 UTC EST / 02:00 UTC EDT); Sun & Mon puzzles at 18:00 ET the previous day (23:00 UTC EST / 22:00 UTC EDT). The puzzle is labelled with the NEXT day's date. Model as a per-weekday schedule, not a single time.",
+      "confidence": "high",
+      "source": "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/360025912452-The-Mini-Crossword"
+    },
+    "numbering": null,
+    "share": {
+      "example": "I solved the 12/16/2026 New York Times Mini Crossword in 0:41!",
+      "headerRegex": "I solved the (\\d{1,2}/\\d{1,2}/\\d{4}) New York Times Mini Crossword in (\\d+:\\d{2})"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/360025912452-The-Mini-Crossword",
+      "https://beebom.com/puzzle/nyt-games-reset-time-guide/"
+    ],
+    "notes": "localTime given is the Tue-Sat release (22:00 ET the evening before); Sun/Mon puzzles drop at 18:00 ET the evening before. Puzzles are identified by date, not number. Share sentence format from memory (medium confidence)."
+  },
+  {
+    "id": "nyt-midi",
+    "name": "The Midi Crossword",
+    "url": "https://www.nytimes.com/crosswords/game/midi",
+    "publisher": "The New York Times",
+    "category": "word",
+    "description": "Mid-sized (roughly 9x9 to 11x11) daily crossword between the Mini and the full puzzle.",
+    "cadence": "daily",
+    "paywall": "Subscriber (Games / All Access / Home Delivery)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "22:00",
+      "utcNote": "Evening-before release: Tue-Sat puzzles at 22:00 ET the previous day (03:00 UTC EST / 02:00 UTC EDT); Sun & Mon puzzles at 18:00 ET the previous day (23:00 UTC EST / 22:00 UTC EDT). The puzzle is labelled with the NEXT day's date. Model as a per-weekday schedule, not a single time.",
+      "confidence": "high",
+      "source": "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/the-midi-crossword"
+    },
+    "numbering": null,
+    "share": {
+      "example": "I solved the 12/16/2026 New York Times Midi Crossword in 4:10!",
+      "headerRegex": "I solved the (\\d{1,2}/\\d{1,2}/\\d{4}) New York Times Midi Crossword"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/the-midi-crossword",
+      "https://kottke.org/26/02/0048457-the-ny-times-has-added"
+    ],
+    "notes": "NEW in Feb 2026. Same evening-before schedule as the Crossword. Share sentence is a guess modelled on the Mini (low confidence)."
+  },
+  {
+    "id": "nyt-crossword",
+    "name": "The Crossword",
+    "url": "https://www.nytimes.com/crosswords/game/daily",
+    "publisher": "The New York Times",
+    "category": "word",
+    "description": "The classic NYT daily crossword; difficulty rises Monday to Saturday, big Sunday grid.",
+    "cadence": "daily",
+    "paywall": "Subscriber (Games / All Access / Home Delivery)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "22:00",
+      "utcNote": "Evening-before release: Tue-Sat puzzles at 22:00 ET the previous day (03:00 UTC EST / 02:00 UTC EDT); Sun & Mon puzzles at 18:00 ET the previous day (23:00 UTC EST / 22:00 UTC EDT). The puzzle is labelled with the NEXT day's date. Model as a per-weekday schedule, not a single time.",
+      "confidence": "high",
+      "source": "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/360052406391-The-New-York-Times-Crossword-Puzzle"
+    },
+    "numbering": null,
+    "share": {
+      "example": "I solved the Wednesday 12/16/2026 New York Times Daily Crossword in 12:34!",
+      "headerRegex": "I solved the (?:\\w+ )?(\\d{1,2}/\\d{1,2}/\\d{4}) New York Times Daily Crossword"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/360052406391-The-New-York-Times-Crossword-Puzzle"
+    ],
+    "notes": "Identified by date. Share wording from memory (medium-low)."
+  },
+  {
+    "id": "nyt-tiles",
+    "name": "Tiles",
+    "url": "https://www.nytimes.com/puzzles/tiles",
+    "publisher": "The New York Times",
+    "category": "logic",
+    "description": "Pattern-matching game: pair tiles that share visual elements to build the longest combo and clear the board.",
+    "cadence": "daily",
+    "paywall": "Subscriber",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "00:00",
+      "utcNote": "00:00 America/New_York = 05:00 UTC (EST, Nov-Mar) / 04:00 UTC (EDT, Mar-Nov)",
+      "confidence": "high",
+      "source": "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/360029050872-Tiles"
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": false,
+    "sources": [
+      "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/360029050872-Tiles",
+      "https://beebom.com/puzzle/nyt-games-reset-time-guide/"
+    ],
+    "notes": "Help center: 'tile set rotates daily at 12 a.m EST'. Has a Zen (endless) mode, so 'played' is fuzzy - count the daily board."
+  },
+  {
+    "id": "nyt-sudoku",
+    "name": "Sudoku",
+    "url": "https://www.nytimes.com/puzzles/sudoku",
+    "publisher": "The New York Times",
+    "category": "logic",
+    "description": "Classic 9x9 Sudoku in Easy, Medium and Hard each day.",
+    "cadence": "daily",
+    "paywall": "Free",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "22:00",
+      "utcNote": "Tue-Sat puzzles at 22:00 ET the previous day; Sun-Mon at 18:00 ET the previous day (same schedule as the crossword).",
+      "confidence": "high",
+      "source": "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/30467696592148-Sudoku"
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": false,
+    "sources": [
+      "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/30467696592148-Sudoku"
+    ],
+    "notes": "Three difficulties - app could track Easy/Medium/Hard as sub-checkboxes. No stats, no share."
+  },
+  {
+    "id": "nyt-pips",
+    "name": "Pips",
+    "url": "https://www.nytimes.com/games/pips",
+    "publisher": "The New York Times",
+    "category": "logic",
+    "description": "Place dominoes on a coloured grid so each region meets its sum/equal/greater-than condition; Easy, Medium and Hard daily.",
+    "cadence": "daily",
+    "paywall": "Free",
+    "reset": {
+      "type": "local-midnight",
+      "utcNote": "Midnight local to the player's time zone.",
+      "confidence": "high",
+      "source": "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/pips"
+    },
+    "numbering": {
+      "epoch": "2025-08-18",
+      "epochNumber": 1,
+      "verifiedExample": "#455 posted 2026-11-15 and #458 posted 2026-11-18 (forums.woot.com Pips thread); formula gives #486 for 2026-12-16",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Pips #486 Easy 🟢\n0:16 🍪",
+      "headerRegex": "^Pips #(\\d+) (Easy|Medium|Hard)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://thenewyorktimeshelpcenter.helpjuice.com/360011158491-New-York-Times-Games/pips",
+      "https://forums.woot.com/t/game-pips/2149603?page=124"
+    ],
+    "notes": "One share per difficulty; 🍪 = solved under the target time. Launched Aug 18, 2025."
+  },
+  {
+    "id": "nyt-connections-sports",
+    "name": "Connections: Sports Edition",
+    "url": "https://www.nytimes.com/athletic/connections-sports-edition",
+    "publisher": "The Athletic (NYT)",
+    "category": "word",
+    "description": "Connections with sports-themed groups, published by The Athletic.",
+    "cadence": "daily",
+    "paywall": "Free",
+    "reset": {
+      "type": "local-midnight",
+      "utcNote": "Midnight local time.",
+      "confidence": "medium",
+      "source": "https://beebom.com/puzzle/nyt-games-reset-time-guide/"
+    },
+    "numbering": {
+      "epoch": "2024-09-24",
+      "epochNumber": 1,
+      "verifiedExample": "#808 = 2026-12-10, #811 = 2026-12-13 (nerdschalk); #444 = 2025-12-11 (CNET/AOL) is consistent; formula gives #814 for 2026-12-16",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Connections: Sports Edition\nPuzzle #814\n🟨🟨🟨🟨\n🟩🟩🟩🟩\n🟦🟦🟦🟦\n🟪🟪🟪🟪",
+      "headerRegex": "Connections:? Sports Edition\\s*\\n?\\s*Puzzle #([\\d,]+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://nerdschalk.com/connections-sports-edition-hints-and-answers-december-13-2026/",
+      "https://beebom.com/puzzle/nyt-games-reset-time-guide/"
+    ],
+    "notes": "A limited 'Connections: Soccer Edition' ran on The Athletic around the 2026 World Cup - treat as seasonal, not included."
+  },
+  {
+    "id": "quordle",
+    "name": "Quordle",
+    "url": "https://www.merriam-webster.com/games/quordle/",
+    "publisher": "Merriam-Webster",
+    "category": "word",
+    "description": "Solve four Wordles at once with nine shared guesses (plus Chill/Extreme/Sequence/Rescue variants).",
+    "cadence": "daily",
+    "paywall": "Free (ads)",
+    "reset": {
+      "type": "local-midnight",
+      "utcNote": "Game number is computed from the device's local date.",
+      "confidence": "high",
+      "source": "Source: /games/quordle/assets/index-*.js computes seed = local days since new Date('01/24/2022')"
+    },
+    "numbering": {
+      "epoch": "2022-01-24",
+      "epochNumber": 0,
+      "verifiedExample": "Source-code formula; #1366 = 2025-10-21 (TechRadar) matches; gives #1787 for 2026-12-16",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Daily Quordle 1787\n4️⃣6️⃣\n8️⃣5️⃣\n⬜🟨⬜⬜🟩 ...",
+      "headerRegex": "^Daily Quordle (\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://www.merriam-webster.com/games/quordle/",
+      "https://www.techradar.com/computing/websites-apps/quordle-today-answers-clues-21-october-2025",
+      "https://beebom.com/puzzle/when-does-quordle-reset/"
+    ],
+    "notes": "quordle.com 301-redirects here. Share key is 'Daily Quordle %{num}' (no '#'). Variants: 'Daily Sequence', 'Daily Chill', 'Daily Extreme', 'Daily Rescue', and a weekly challenge (Mondays). No X-Frame-Options/CSP frame-ancestors seen, but app should still open in a new tab."
+  },
+  {
+    "id": "octordle",
+    "name": "Octordle",
+    "url": "https://www.merriam-webster.com/games/octordle/",
+    "publisher": "Merriam-Webster",
+    "category": "word",
+    "description": "Eight simultaneous Wordles in 13 guesses (Classic, Rescue, Sequence modes).",
+    "cadence": "daily",
+    "paywall": "Free (ads; optional 'Octordle Gold')",
+    "reset": {
+      "type": "local-midnight",
+      "utcNote": "Seed = local days since 2022-01-24.",
+      "confidence": "high",
+      "source": "Source: /games/octordle/assets/index-*.js ut()=m8(new Date('01/24/2022'),new Date)"
+    },
+    "numbering": {
+      "epoch": "2022-01-24",
+      "epochNumber": 0,
+      "verifiedExample": "#1782 = 2026-12-11, #1785 = 2026-12-14 (nerdschalk); gives #1787 for 2026-12-16 (same number as Quordle)",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Daily Octordle #1787\n8️⃣4️⃣\n🕚🔟\n...\nScore: 66",
+      "headerRegex": "^Daily Octordle #?(\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://www.merriam-webster.com/games/octordle/",
+      "https://nerdschalk.com/octordle-hints-and-answers-december-14-2026/"
+    ],
+    "notes": "octordle.com (formerly Britannica) now 301-redirects to Merriam-Webster. Exact share header not confirmed from code (medium); regex tolerant."
+  },
+  {
+    "id": "mw-blossom",
+    "name": "Blossom",
+    "url": "https://www.merriam-webster.com/games/blossom-word-game",
+    "publisher": "Merriam-Webster",
+    "category": "word",
+    "description": "Spelling-Bee-like: build words from seven petal letters around a centre letter, 12 words max, score points.",
+    "cadence": "daily",
+    "paywall": "Free",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "00:00",
+      "utcNote": "00:00 America/New_York = 05:00 UTC (EST, Nov-Mar) / 04:00 UTC (EDT, Mar-Nov)",
+      "confidence": "medium",
+      "source": "https://beebom.com/puzzle/what-time-does-blossom-word-game-reset/"
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": false,
+    "sources": [
+      "https://beebom.com/puzzle/what-time-does-blossom-word-game-reset/"
+    ],
+    "notes": "X-Frame-Options: SAMEORIGIN."
+  },
+  {
+    "id": "waffle",
+    "name": "Waffle",
+    "url": "https://wafflegame.net/daily",
+    "publisher": "Waffle (James Robinson / wafflegame.net)",
+    "category": "word",
+    "description": "Swap letters in a waffle-shaped grid to form six words in 15 swaps or fewer.",
+    "cadence": "daily",
+    "paywall": "Free (weekly 'Deluxe Waffle' also free)",
+    "reset": {
+      "type": "fixed",
+      "tz": "Etc/UTC",
+      "localTime": "00:00",
+      "utcNote": "Default is midnight GMT/UTC (no DST) = 19:00 EST / 20:00 EDT, 05:30 IST. A settings toggle 'localTimezoneEnabled' (default false) switches the player to local midnight - so the app should let the user choose.",
+      "confidence": "high",
+      "source": "Source: wafflegame.net index.*.js settings default localTimezoneEnabled=!1; ggrecon guide"
+    },
+    "numbering": {
+      "epoch": "2022-01-21",
+      "epochNumber": 0,
+      "verifiedExample": "#1523 = 2026-03-24 (Insider Gaming); gives #1790 for 2026-12-16 (medium - single data point)",
+      "confidence": "medium"
+    },
+    "share": {
+      "example": "#waffle1790 5/5\n\n🟩🟩🟩🟩🟩\n🟩⭐🟩⭐🟩\n...\n🔥 streak: 12\nwafflegame.net",
+      "headerRegex": "^#waffle(\\d+) ([0-5X])/5"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://wafflegame.net/daily",
+      "https://cms.ggrecon.com/word-games/waffle-answers-today",
+      "https://insider-gaming.com/?p=186056"
+    ],
+    "notes": "Share builder in code: `#waffle${gameNumber} ${stars}/5`. CSP frame-ancestors allow-list only (airmail, puzzlist, waffleclub)."
+  },
+  {
+    "id": "nerdle",
+    "name": "Nerdle",
+    "url": "https://www.nerdlegame.com/",
+    "publisher": "nerdlegame (Richard Mann et al.)",
+    "category": "math",
+    "description": "Wordle for arithmetic: guess the 8-character equation in six tries (plus Mini, Instant, Maxi, Micro variants).",
+    "cadence": "daily",
+    "paywall": "Free",
+    "reset": {
+      "type": "fixed",
+      "tz": "Etc/UTC",
+      "localTime": "00:00",
+      "utcNote": "Default midnight GMT = 19:00 EST / 16:00 PST, 05:30 IST; settings offer a local-midnight option.",
+      "confidence": "high",
+      "source": "nerdlegame FAQ (quoted via nerdschalk/search); faqs.nerdlegame.com"
+    },
+    "numbering": {
+      "epoch": "2022-01-20",
+      "epochNumber": 1,
+      "verifiedExample": "Classic #1779 = 2026-12-03, #1786 = 2026-12-10; official answer pages #1656 = 2026-08-02, #1677 = 2026-08-23; gives #1792 for 2026-12-16",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "nerdlegame 1792 3/6\n\n🟪🟩⬛🟪⬛🟩⬛⬛\n🟩🟩🟩🟩🟩🟩🟩🟩",
+      "headerRegex": "^nerdlegame (\\d+) ([1-6X])/6"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://www.nerdlegame.com/answers/classic/classic-nerdle-answer-2026-08-23.html",
+      "https://beatcopgame.com/nerdle-answer-december-3-2026/",
+      "https://nerdschalk.com/when-does-nerdle-reset/"
+    ],
+    "notes": "Share header from memory ('nerdlegame N x/6', medium). Instant/Mini variants have separate pages."
+  },
+  {
+    "id": "contexto",
+    "name": "Contexto",
+    "url": "https://contexto.me/",
+    "publisher": "Contexto (Nildo Junior)",
+    "category": "word",
+    "description": "Find the secret word; every guess is ranked by AI semantic closeness (1 = the answer).",
+    "cadence": "daily",
+    "paywall": "Free (optional pass/sign-in)",
+    "reset": {
+      "type": "local-midnight",
+      "utcNote": "Game id = local-date days since start date (dayjs startOf('day')).",
+      "confidence": "high",
+      "source": "Source: contexto.me assets/index-*.js startDates {en:'2022-09-18'}; beebom"
+    },
+    "numbering": {
+      "epoch": "2022-09-18",
+      "epochNumber": 0,
+      "verifiedExample": "#1548 = 2026-12-14 (nerdschalk), #1544 = 2026-12-10 (tryhardguides); gives #1550 for 2026-12-16",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "I played contexto.me #1550 and I got it in 37 guesses and 2 hints.\n\n🟩 3\n🟨 10\n🟥 24",
+      "headerRegex": "I played contexto\\.me #(\\d+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://beebom.com/puzzle/when-does-contexto-reset/",
+      "https://tryhardguides.com/contexto-1546-answer/"
+    ],
+    "notes": "CSP frame-ancestors 'none'. Share string built from i18n keys 'I played contexto.me #N and I got it / but I gave up in X guesses'. Other languages use different epochs (pt 2022-02-23, es 2023-05-26)."
+  },
+  {
+    "id": "semantle",
+    "name": "Semantle",
+    "url": "https://semantle.com/",
+    "publisher": "Semantle (David Turner / Semantle team)",
+    "category": "word",
+    "description": "Guess the secret word using semantic-similarity scores; hotter/colder feedback.",
+    "cadence": "daily",
+    "paywall": "Free",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "20:00",
+      "utcNote": "Goes live 8 PM New York time = 01:00 UTC (EST) / 00:00 UTC (EDT). The puzzle released at 20:00 on date D carries D's number and stays live until 20:00 on D+1.",
+      "confidence": "high",
+      "source": "Source: semantle.com main-*.js getDateString(): tz America/New_York, if hour<20 use yesterday; UI text 'goes live ... at 8 PM New York time'"
+    },
+    "numbering": {
+      "epoch": "2022-01-29",
+      "epochNumber": 1,
+      "verifiedExample": "Code: generatePerms() starts new Date(2021,12,29)=2022-01-29 as id 1; gives #1782 live from 2026-12-15 20:00 ET",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Semantle #1782 ✅ 45 guesses 🔝 Guess #12 🥈 410/1000 💡 0 hints\nsemantle.com",
+      "headerRegex": "^Semantle (?:Junior |Español |Deutsch )?#(\\d+) (✅|❌)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://semantle.com/"
+    ],
+    "notes": "Number for a given ET instant = days(date(nowET - 20h) - 2022-01-29) + 1."
+  },
+  {
+    "id": "squaredle",
+    "name": "Squaredle",
+    "url": "https://squaredle.app/",
+    "publisher": "Squaredle (Michael Giuffrida)",
+    "category": "word",
+    "description": "Boggle-style word search on a small letter grid; find every hidden word (daily plus a 3x3 'Express').",
+    "cadence": "daily",
+    "paywall": "Free (Squaredle Squared subscription for archive/extras)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/Los_Angeles",
+      "localTime": "03:00",
+      "utcNote": "03:00 Pacific = 11:00 UTC (PST) / 10:00 UTC (PDT); = 12:00 CET in winter. Hints unlock at 15:00 Pacific.",
+      "confidence": "medium",
+      "source": "Source: squaredle game.*.js _getDayStrForTime uses America/Los_Angeles with a -3h shift; fallback strings '3am Pacific' / '3pm Pacific'; thewordfinder says 12:00 CEST"
+    },
+    "numbering": null,
+    "share": {
+      "example": "#Squaredle 12/16 ⭐\n... \nsquaredle.app",
+      "headerRegex": "#Squaredle\\s+(\\S+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://squaredle.app/",
+      "https://squaredle.app/faqs",
+      "https://www.thewordfinder.com/squaredle-solver/"
+    ],
+    "notes": "Server date labels have been shifted one day since a 2025-03-09 DST fix (code has fixDstPuzzleDate), so don't trust the label for numbering. Exact share body unverified (low)."
+  },
+  {
+    "id": "phrazle",
+    "name": "Phrazle",
+    "url": "https://solitaired.com/phrazle",
+    "publisher": "Solitaired",
+    "category": "word",
+    "description": "Wordle for common phrases: guess a multi-word phrase in six tries; two puzzles a day (AM/PM).",
+    "cadence": "multiple-per-day",
+    "paywall": "Free",
+    "reset": {
+      "type": "local-midnight",
+      "utcNote": "TWO resets: local midnight and local noon (12:00).",
+      "confidence": "medium",
+      "source": "https://www.ggrecon.com/word-games/phrazle-answer-today/ ; phrazle.gg page text"
+    },
+    "numbering": null,
+    "share": {
+      "example": "Phrazle #1261 3/6",
+      "headerRegex": "^Phrazle #?(\\d+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://solitaired.com/phrazle",
+      "https://phrazle.gg/",
+      "https://www.gfinityesports.com/guides/phrazle-answer-today"
+    ],
+    "notes": "phrazle.com 301-redirects to solitaired.com/phrazle (X-Frame-Options SAMEORIGIN). A separate phrazle.gg site shows 'Daily Phrazle Puzzle #1261' with the same midnight+noon schedule - unclear which is canonical; numbering was reportedly reset to #1 in Oct 2025, so no epoch given. App needs 2 slots/day."
+  },
+  {
+    "id": "bracket-city",
+    "name": "Bracket City",
+    "url": "https://www.theatlantic.com/games/bracket-city/",
+    "publisher": "The Atlantic",
+    "category": "word",
+    "description": "Solve nested [bracketed] clues from the inside out to reveal a sentence about something that happened on today's date.",
+    "cadence": "daily",
+    "paywall": "Free",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "00:00",
+      "utcNote": "00:00 America/New_York = 05:00 UTC (EST, Nov-Mar) / 04:00 UTC (EDT, Mar-Nov)",
+      "confidence": "medium",
+      "source": "https://www.thewordfinder.com/bracket-city-hints/ ; sportsdunia guides"
+    },
+    "numbering": null,
+    "share": {
+      "example": "[Bracket City]\nDecember 16, 2026\n\nRank: 👑 (Kingmaker)\n❌ Wrong guesses: 0\n👀 Peeks: 1",
+      "headerRegex": "^\\[Bracket City\\]"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://www.niemanlab.org/2025/06/wordle-who-the-atlantic-launches-a-suite-of-new-daily-puzzles-and-games/",
+      "https://thinkygames.com/games/bracket-city/"
+    ],
+    "notes": "Created by Ben Gross, bought by The Atlantic in 2025 (bracket.city now redirects). The Atlantic also runs other dailies (crossword etc.). Share format from memory - low confidence. X-Frame-Options SAMEORIGIN."
+  },
+  {
+    "id": "crosswordle",
+    "name": "Crosswordle",
+    "url": "https://crosswordle.com/",
+    "publisher": "Crosswordle (Dhruv / crosswordle.com)",
+    "category": "logic",
+    "description": "Swap scrambled letters in a mini crossword grid until every word is correct, within a limited number of swaps.",
+    "cadence": "daily",
+    "paywall": "Free (account optional)",
+    "reset": {
+      "type": "local-midnight",
+      "utcNote": "Puzzle day = device-local date minus 2022-11-21.",
+      "confidence": "high",
+      "source": "Source: crosswordle.com assets/crosswordle_helpers-*.js puzzleDay() uses getFullYear/getMonth/getDate (local)"
+    },
+    "numbering": {
+      "epoch": "2022-11-21",
+      "epochNumber": 1,
+      "verifiedExample": "Source-code formula only (7x7 daily); gives #1487 for 2026-12-16. 9x9 starts 2025-11-07, 10x10 starts 2026-04-10",
+      "confidence": "medium"
+    },
+    "share": {
+      "example": "Crosswordle #1487 ✅ 4 swaps left",
+      "headerRegex": "Crosswordle #?(\\d+)"
+    },
+    "embeddable": true,
+    "sources": [
+      "https://crosswordle.com/"
+    ],
+    "notes": "Share format unverified (low). Themed variants (sports/music/movies) use a 2026-05-04 epoch."
+  },
+  {
+    "id": "clues-by-sam",
+    "name": "Clues by Sam",
+    "url": "https://cluesbysam.com/",
+    "publisher": "Ad Artis Oy (Sam)",
+    "category": "logic",
+    "description": "Deduction grid of 20 people: use clues to mark each as criminal or innocent; gets harder through the week.",
+    "cadence": "daily",
+    "paywall": "Free (free account for history)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "00:00",
+      "utcNote": "Site text: 'A new puzzle is revealed every day at 00:00 NY time' = 05:00 UTC (EST) / 04:00 UTC (EDT).",
+      "confidence": "high",
+      "source": "https://cluesbysam.com/ (homepage text)"
+    },
+    "numbering": null,
+    "share": {
+      "example": "I solved the daily #CluesBySam, Dec 16th 2026 (Medium), in less than 8 minutes\n🟩🟩🟩🟩\n...",
+      "headerRegex": "#CluesBySam,?\\s*(.+?\\d{4})"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://cluesbysam.com/",
+      "https://en.everybodywiki.com/Clues_By_Sam"
+    ],
+    "notes": "CSP frame-ancestors 'none' + X-Frame-Options DENY. Puzzles identified by date. Share wording from memory - low."
+  },
+  {
+    "id": "murdle",
+    "name": "Murdle",
+    "url": "https://murdle.com/",
+    "publisher": "G. T. Karber",
+    "category": "logic",
+    "description": "Mini murder-mystery logic grid: deduce who, with what weapon, where, and why.",
+    "cadence": "daily",
+    "paywall": "Free",
+    "reset": {
+      "type": "local-midnight",
+      "utcNote": "Daily case is generated from the browser's local date (toLocaleDateString).",
+      "confidence": "medium",
+      "source": "Source: murdle.com inline script uses new Date() local date"
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": true,
+    "sources": [
+      "https://murdle.com/"
+    ],
+    "notes": "Harder on Sundays ('may take longer on Sundays')."
+  },
+  {
+    "id": "minute-cryptic",
+    "name": "Minute Cryptic",
+    "url": "https://www.minutecryptic.com/",
+    "publisher": "Minute Cryptic",
+    "category": "word",
+    "description": "One cryptic-crossword clue a day, with a hint system and a target 'par'.",
+    "cadence": "daily",
+    "paywall": "Free (account optional)",
+    "reset": {
+      "type": "local-midnight",
+      "utcNote": "Reported as midnight in the player's time zone.",
+      "confidence": "low",
+      "source": "https://peerlist.io/sup_nim/project/minute-cryptic--wordplay ; search summaries"
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": true,
+    "sources": [
+      "https://www.minutecryptic.com/",
+      "https://thinkygames.com/games/minute-cryptic/"
+    ],
+    "notes": "No X-Frame-Options seen. Reset unverified."
+  },
+  {
+    "id": "wapo-keyword",
+    "name": "Keyword",
+    "url": "https://www.washingtonpost.com/games/keyword/",
+    "publisher": "The Washington Post",
+    "category": "word",
+    "description": "Fill a column of six-letter words so a vertical 'keyword' emerges; Wordle/crossword hybrid.",
+    "cadence": "daily",
+    "paywall": "Free (sign-in to save stats)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/New_York",
+      "localTime": "00:00",
+      "utcNote": "00:00 America/New_York = 05:00 UTC (EST, Nov-Mar) / 04:00 UTC (EDT, Mar-Nov) (launch coverage); one fan site claims local midnight.",
+      "confidence": "low",
+      "source": "https://www.editorandpublisher.com/stories/the-washington-post-expands-games-suite-with-keyword,244335"
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": "unknown",
+    "sources": [
+      "https://helpcenter.washingtonpost.com/hc/en-us/articles/16190753288475-What-is-Keyword"
+    ],
+    "notes": "WaPo blocked automated requests, so headers not checked."
+  },
+  {
+    "id": "guardian-quick-crossword",
+    "name": "Guardian Quick Crossword",
+    "url": "https://www.theguardian.com/crosswords/series/quick",
+    "publisher": "The Guardian",
+    "category": "word",
+    "description": "The Guardian's short daily crossword (cryptic also available).",
+    "cadence": "daily",
+    "paywall": "Free",
+    "reset": {
+      "type": "fixed",
+      "tz": "Europe/London",
+      "localTime": "00:00",
+      "utcNote": "Midnight UK time = 00:00 UTC (GMT, winter) / 23:00 UTC prev. day (BST, summer). Published Mon-Sat (no Sunday quick).",
+      "confidence": "low",
+      "source": "Best guess; Guardian blocked automated requests"
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": "unknown",
+    "sources": [
+      "https://www.theguardian.com/crosswords"
+    ],
+    "notes": "Low-confidence entry. Puzzles carry a running number (Quick crossword No 17,xxx) but it skips Sundays, so no simple epoch. Wordiply (Guardian's 2023 word game) status could not be confirmed - not included."
+  },
+  {
+    "id": "linkedin-queens",
+    "name": "Queens",
+    "url": "https://www.linkedin.com/games/queens/",
+    "publisher": "LinkedIn",
+    "category": "logic",
+    "description": "Place one crown in every row, column and colour region with no two crowns touching.",
+    "cadence": "daily",
+    "paywall": "Free (LinkedIn login)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/Los_Angeles",
+      "localTime": "00:00",
+      "utcNote": "Midnight Pacific = 08:00 UTC (PST, Nov-Mar) / 07:00 UTC (PDT, Mar-Nov). Same instant worldwide.",
+      "confidence": "high",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a6863543 ; https://beebom.com/puzzle/all-linkedin-games-explained/"
+    },
+    "numbering": {
+      "epoch": "2024-05-01",
+      "epochNumber": 1,
+      "verifiedExample": "NO.959 shown on linkedin.com/games/queens on 2026-12-15 (PT) - live check",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Queens #959 | 1:42 ...\nlnkd.in/queens.",
+      "headerRegex": "^(?:Queens) (?:#|No\\.)\\s?(\\d+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://www.linkedin.com/games/queens/",
+      "https://www.linkedin.com/help/linkedin/answer/a6863543"
+    ],
+    "notes": "LinkedIn sends X-Frame-Options: SAMEORIGIN and a frame-ancestors allow-list (LinkedIn, Forbes, MSN, USA Today, etc.) - not embeddable by us. Free with a (free) LinkedIn login; page shows 'NO.<n>' on load. Puzzle numbers read live from linkedin.com/games/<slug>/ on 2026-12-15 PT. Share text format from memory (medium-low): 'Queens #959 | 1:42 👑' + first-crowns emoji line + 'lnkd.in/queens.'"
+  },
+  {
+    "id": "linkedin-tango",
+    "name": "Tango",
+    "url": "https://www.linkedin.com/games/tango/",
+    "publisher": "LinkedIn",
+    "category": "logic",
+    "description": "Fill a 6x6 grid with suns and moons: equal counts per row/column, no three in a row, obey =/× signs.",
+    "cadence": "daily",
+    "paywall": "Free (LinkedIn login)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/Los_Angeles",
+      "localTime": "00:00",
+      "utcNote": "Midnight Pacific = 08:00 UTC (PST, Nov-Mar) / 07:00 UTC (PDT, Mar-Nov). Same instant worldwide.",
+      "confidence": "high",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a6863543 ; https://beebom.com/puzzle/all-linkedin-games-explained/"
+    },
+    "numbering": {
+      "epoch": "2024-10-08",
+      "epochNumber": 1,
+      "verifiedExample": "NO.799 on 2026-12-15 (PT) - live check",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Tango #959 | 1:42 ...\nlnkd.in/tango.",
+      "headerRegex": "^(?:Tango) (?:#|No\\.)\\s?(\\d+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://www.linkedin.com/games/tango/"
+    ],
+    "notes": "LinkedIn sends X-Frame-Options: SAMEORIGIN and a frame-ancestors allow-list (LinkedIn, Forbes, MSN, USA Today, etc.) - not embeddable by us. Free with a (free) LinkedIn login; page shows 'NO.<n>' on load. Puzzle numbers read live from linkedin.com/games/<slug>/ on 2026-12-15 PT."
+  },
+  {
+    "id": "linkedin-zip",
+    "name": "Zip",
+    "url": "https://www.linkedin.com/games/zip/",
+    "publisher": "LinkedIn",
+    "category": "logic",
+    "description": "Draw one continuous path through every cell, visiting the numbered dots in order.",
+    "cadence": "daily",
+    "paywall": "Free (LinkedIn login)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/Los_Angeles",
+      "localTime": "00:00",
+      "utcNote": "Midnight Pacific = 08:00 UTC (PST, Nov-Mar) / 07:00 UTC (PDT, Mar-Nov). Same instant worldwide.",
+      "confidence": "high",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a6863543 ; https://beebom.com/puzzle/all-linkedin-games-explained/"
+    },
+    "numbering": {
+      "epoch": "2025-03-18",
+      "epochNumber": 1,
+      "verifiedExample": "NO.638 on 2026-12-15 (PT) - live check",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Zip #959 | 1:42 ...\nlnkd.in/zip.",
+      "headerRegex": "^(?:Zip) (?:#|No\\.)\\s?(\\d+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://www.linkedin.com/games/zip/"
+    ],
+    "notes": "LinkedIn sends X-Frame-Options: SAMEORIGIN and a frame-ancestors allow-list (LinkedIn, Forbes, MSN, USA Today, etc.) - not embeddable by us. Free with a (free) LinkedIn login; page shows 'NO.<n>' on load. Puzzle numbers read live from linkedin.com/games/<slug>/ on 2026-12-15 PT."
+  },
+  {
+    "id": "linkedin-mini-sudoku",
+    "name": "Mini Sudoku",
+    "url": "https://www.linkedin.com/games/mini-sudoku/",
+    "publisher": "LinkedIn",
+    "category": "logic",
+    "description": "A 6x6 Sudoku (digits 1-6 in each row, column and 2x3 box).",
+    "cadence": "daily",
+    "paywall": "Free (LinkedIn login)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/Los_Angeles",
+      "localTime": "00:00",
+      "utcNote": "Midnight Pacific = 08:00 UTC (PST, Nov-Mar) / 07:00 UTC (PDT, Mar-Nov). Same instant worldwide.",
+      "confidence": "high",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a6863543 ; https://beebom.com/puzzle/all-linkedin-games-explained/"
+    },
+    "numbering": {
+      "epoch": "2025-08-12",
+      "epochNumber": 1,
+      "verifiedExample": "#485 = 2026-12-09, #489 = 2026-12-13, #120 = 2025-12-09 (nerdschalk/techwiser)",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Mini Sudoku #959 | 1:42 ...\nlnkd.in/minisudoku.",
+      "headerRegex": "^(?:Mini Sudoku) (?:#|No\\.)\\s?(\\d+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://www.linkedin.com/games/mini-sudoku/",
+      "https://news.linkedin.com/2025/linkedin-announces-minisudoku-"
+    ],
+    "notes": "LinkedIn sends X-Frame-Options: SAMEORIGIN and a frame-ancestors allow-list (LinkedIn, Forbes, MSN, USA Today, etc.) - not embeddable by us. Free with a (free) LinkedIn login; page shows 'NO.<n>' on load. Puzzle numbers read live from linkedin.com/games/<slug>/ on 2026-12-15 PT."
+  },
+  {
+    "id": "linkedin-pinpoint",
+    "name": "Pinpoint",
+    "url": "https://www.linkedin.com/games/pinpoint/",
+    "publisher": "LinkedIn",
+    "category": "word",
+    "description": "Guess the hidden category as clue words are revealed one at a time (five max).",
+    "cadence": "daily",
+    "paywall": "Free (LinkedIn login)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/Los_Angeles",
+      "localTime": "00:00",
+      "utcNote": "Midnight Pacific = 08:00 UTC (PST, Nov-Mar) / 07:00 UTC (PDT, Mar-Nov). Same instant worldwide.",
+      "confidence": "high",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a6863543 ; https://beebom.com/puzzle/all-linkedin-games-explained/"
+    },
+    "numbering": {
+      "epoch": "2024-05-01",
+      "epochNumber": 1,
+      "verifiedExample": "Not verified - assumed same launch day as Queens (May 2024)",
+      "confidence": "low"
+    },
+    "share": {
+      "example": "Pinpoint #959 | 1:42 ...\nlnkd.in/pinpoint.",
+      "headerRegex": "^(?:Pinpoint) (?:#|No\\.)\\s?(\\d+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://www.linkedin.com/games/pinpoint/"
+    ],
+    "notes": "LinkedIn sends X-Frame-Options: SAMEORIGIN and a frame-ancestors allow-list (LinkedIn, Forbes, MSN, USA Today, etc.) - not embeddable by us. Free with a (free) LinkedIn login; page shows 'NO.<n>' on load. Puzzle numbers read live from linkedin.com/games/<slug>/ on 2026-12-15 PT. Number not shown in static HTML for this game."
+  },
+  {
+    "id": "linkedin-crossclimb",
+    "name": "Crossclimb",
+    "url": "https://www.linkedin.com/games/crossclimb/",
+    "publisher": "LinkedIn",
+    "category": "word",
+    "description": "Trivia-clued word ladder: solve and order words that differ by one letter, then the two end words.",
+    "cadence": "daily",
+    "paywall": "Free (LinkedIn login)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/Los_Angeles",
+      "localTime": "00:00",
+      "utcNote": "Midnight Pacific = 08:00 UTC (PST, Nov-Mar) / 07:00 UTC (PDT, Mar-Nov). Same instant worldwide.",
+      "confidence": "high",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a6863543 ; https://beebom.com/puzzle/all-linkedin-games-explained/"
+    },
+    "numbering": {
+      "epoch": "2024-05-01",
+      "epochNumber": 1,
+      "verifiedExample": "Not verified - assumed same launch day as Queens",
+      "confidence": "low"
+    },
+    "share": {
+      "example": "Crossclimb #959 | 1:42 ...\nlnkd.in/crossclimb.",
+      "headerRegex": "^(?:Crossclimb) (?:#|No\\.)\\s?(\\d+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://www.linkedin.com/games/crossclimb/"
+    ],
+    "notes": "LinkedIn sends X-Frame-Options: SAMEORIGIN and a frame-ancestors allow-list (LinkedIn, Forbes, MSN, USA Today, etc.) - not embeddable by us. Free with a (free) LinkedIn login; page shows 'NO.<n>' on load. Puzzle numbers read live from linkedin.com/games/<slug>/ on 2026-12-15 PT."
+  },
+  {
+    "id": "linkedin-patches",
+    "name": "Patches",
+    "url": "https://www.linkedin.com/games/patches/",
+    "publisher": "LinkedIn",
+    "category": "logic",
+    "description": "Spatial logic: divide the grid into rectangles ('patches') matching the size/shape clues.",
+    "cadence": "daily",
+    "paywall": "Free (LinkedIn login)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/Los_Angeles",
+      "localTime": "00:00",
+      "utcNote": "Midnight Pacific = 08:00 UTC (PST, Nov-Mar) / 07:00 UTC (PDT, Mar-Nov). Same instant worldwide.",
+      "confidence": "high",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a6863543 ; https://beebom.com/puzzle/all-linkedin-games-explained/"
+    },
+    "numbering": {
+      "epoch": "2026-03-18",
+      "epochNumber": 1,
+      "verifiedExample": "NO.273 on 2026-12-15 (PT) - live check",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Patches #959 | 1:42 ...\nlnkd.in/patches.",
+      "headerRegex": "^(?:Patches) (?:#|No\\.)\\s?(\\d+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://www.linkedin.com/games/patches/"
+    ],
+    "notes": "LinkedIn sends X-Frame-Options: SAMEORIGIN and a frame-ancestors allow-list (LinkedIn, Forbes, MSN, USA Today, etc.) - not embeddable by us. Free with a (free) LinkedIn login; page shows 'NO.<n>' on load. Puzzle numbers read live from linkedin.com/games/<slug>/ on 2026-12-15 PT. NEW in 2026."
+  },
+  {
+    "id": "linkedin-wend",
+    "name": "Wend",
+    "url": "https://www.linkedin.com/games/wend/",
+    "publisher": "LinkedIn",
+    "category": "word",
+    "description": "Word-search style game: trace winding paths of letters to find the hidden words.",
+    "cadence": "daily",
+    "paywall": "Free (LinkedIn login)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/Los_Angeles",
+      "localTime": "00:00",
+      "utcNote": "Midnight Pacific = 08:00 UTC (PST, Nov-Mar) / 07:00 UTC (PDT, Mar-Nov). Same instant worldwide.",
+      "confidence": "high",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a6863543 ; https://beebom.com/puzzle/all-linkedin-games-explained/"
+    },
+    "numbering": {
+      "epoch": "2026-06-09",
+      "epochNumber": 1,
+      "verifiedExample": "NO.190 on 2026-12-15 (PT) - live check",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Wend #959 | 1:42 ...\nlnkd.in/wend.",
+      "headerRegex": "^(?:Wend) (?:#|No\\.)\\s?(\\d+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://www.linkedin.com/games/wend/",
+      "https://beebom.com/puzzle/all-linkedin-games-explained/"
+    ],
+    "notes": "LinkedIn sends X-Frame-Options: SAMEORIGIN and a frame-ancestors allow-list (LinkedIn, Forbes, MSN, USA Today, etc.) - not embeddable by us. Free with a (free) LinkedIn login; page shows 'NO.<n>' on load. Puzzle numbers read live from linkedin.com/games/<slug>/ on 2026-12-15 PT. NEW in 2026."
+  },
+  {
+    "id": "linkedin-sumbreak",
+    "name": "Sumbreak",
+    "url": "https://www.linkedin.com/games/sumbreak/",
+    "publisher": "LinkedIn",
+    "category": "math",
+    "description": "Daily math-logic puzzle (newest LinkedIn game, Nov 2026).",
+    "cadence": "daily",
+    "paywall": "Free (LinkedIn login)",
+    "reset": {
+      "type": "fixed",
+      "tz": "America/Los_Angeles",
+      "localTime": "00:00",
+      "utcNote": "Midnight Pacific = 08:00 UTC (PST, Nov-Mar) / 07:00 UTC (PDT, Mar-Nov). Same instant worldwide.",
+      "confidence": "high",
+      "source": "https://www.linkedin.com/help/linkedin/answer/a6863543 ; https://beebom.com/puzzle/all-linkedin-games-explained/"
+    },
+    "numbering": {
+      "epoch": "2026-11-18",
+      "epochNumber": 1,
+      "verifiedExample": "NO.28 on 2026-12-15 (PT) - live check",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Sumbreak #959 | 1:42 ...\nlnkd.in/sumbreak.",
+      "headerRegex": "^(?:Sumbreak) (?:#|No\\.)\\s?(\\d+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://www.linkedin.com/games/sumbreak/"
+    ],
+    "notes": "LinkedIn sends X-Frame-Options: SAMEORIGIN and a frame-ancestors allow-list (LinkedIn, Forbes, MSN, USA Today, etc.) - not embeddable by us. Free with a (free) LinkedIn login; page shows 'NO.<n>' on load. Puzzle numbers read live from linkedin.com/games/<slug>/ on 2026-12-15 PT. Launched ~2026-11-18; rules not researched in depth."
+  },
+  {
+    "id": "puzzmo",
+    "name": "Puzzmo (Today's playlist)",
+    "url": "https://www.puzzmo.com/today",
+    "publisher": "Puzzmo (Zach Gage & Orta Therox, Hearst)",
+    "category": "logic",
+    "description": "Daily playlist of original puzzles: Cross|word, Mini, Typeshift, SpellTower, Flip Art, Bongo, Memoku, Circuits, Cube Clear, Pile-Up Poker, Really Bad Chess, etc.",
+    "cadence": "daily",
+    "paywall": "Free core games; Puzzmo+ subscription for extras/archives",
+    "reset": {
+      "type": "fixed",
+      "tz": "Etc/UTC",
+      "localTime": "06:00",
+      "utcNote": "UNVERIFIED. Today-page data stamps the day as '2026-12-15T06:00:00.000Z' (= 01:00 EST / midnight CST); a developer gist shows midnight-UTC publish times. Treat as unknown.",
+      "confidence": "low",
+      "source": "www.puzzmo.com/today embedded data; https://gist.github.com/orta/3f9a9b63fc6b9d78e2afa944977bd3e3"
+    },
+    "numbering": null,
+    "share": null,
+    "embeddable": true,
+    "sources": [
+      "https://www.puzzmo.com/today"
+    ],
+    "notes": "Better modelled as ONE card with sub-games than 10 cards. Each game page is /play/<slug> (typeshift, spelltower, crossword, mini-xword, flip-art, bongo, memoku, circuits, cubeclear, pile-up-poker, really-bad-chess). No X-Frame-Options seen."
+  },
+  {
+    "id": "magnitudle",
+    "name": "Magnitudle: Size It Up",
+    "url": "https://magnitudle.com/size-it-up",
+    "publisher": "Magnitudle (Teej)",
+    "category": "visual",
+    "description": "Resize five silhouettes until they look right beside a known reference object; up to 100 points a round, 500 a day.",
+    "cadence": "daily",
+    "paywall": "Free",
+    "reset": {
+      "type": "local-midnight",
+      "confidence": "high",
+      "source": "magnitudle.com JS bundle: the puzzle date is formatted with Intl.DateTimeFormat in the browser time zone (resolvedOptions().timeZone); FAQ: puzzles open at midnight in your game timezone"
+    },
+    "numbering": {
+      "epoch": "2026-08-10",
+      "epochNumber": 1,
+      "verifiedExample": "Archive lists #114 = 2026-12-01 … #133 = 2026-12-20 (20 consecutive days, all consistent)",
+      "confidence": "high"
+    },
+    "share": {
+      "example": "Size It Up\n#133\n\nScore: 412/500\n\n🟥🟥🟥🟥⬜ 84\n🟥🟥🟥🟥🟥 97\n🟥🟥🟥⬜⬜ 63\n🟥🟥🟥🟥⬜ 78\n🟥🟥🟥🟥🟥 90\nhttps://magnitudle.com/size-it-up",
+      "headerRegex": "^Size It Up[ \\t]*\\r?\\n[ \\t]*#(\\d+)"
+    },
+    "embeddable": false,
+    "sources": [
+      "https://magnitudle.com/size-it-up",
+      "https://magnitudle.com/faq",
+      "https://magnitudle.com/archive?mode=size_it_up_regular&filter=all"
+    ],
+    "notes": "Share template from the site code: [game, #N, \"\", Score: X/500, \"\", five rows of 🟥/⬜ + round score]. Variants (Pop Culture, Geography, What If?) use their own titles and paths and are not matched."
+  }
+]
