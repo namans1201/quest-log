@@ -3,9 +3,9 @@ import type { LeaderPlayer, Period, Ranked } from "@/lib/leaderboard";
 import { Crown } from "./parts";
 
 const STEP: Record<number, { height: string; color: string }> = {
-  1: { height: "h-16", color: "#FFD166" },
-  2: { height: "h-11", color: "#B9E4E5" },
-  3: { height: "h-8", color: "#FF7A59" },
+  1: { height: "h-20", color: "#FFD166" },
+  2: { height: "h-14", color: "#B9E4E5" },
+  3: { height: "h-11", color: "#FF7A59" },
 };
 /** Second, first, third from left to right; the list itself stays in rank order. */
 const ORDER = ["order-2", "order-1", "order-3"];
@@ -39,7 +39,7 @@ export function Podium({
               className={`dither flex w-full flex-col items-center justify-center border-[3px] border-abyss ${step.height}`}
               style={{ backgroundColor: step.color }}
             >
-              <span className="font-display text-xs">
+              <span className="font-display text-xs leading-none">
                 <span className="sr-only">Rank </span>
                 {rank}
               </span>

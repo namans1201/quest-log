@@ -30,6 +30,8 @@ body {
   background: var(--color-foam);
   color: var(--color-abyss);
   font-family: var(--font-pixel);
+  /* Pixelify's joined "fi" reads as an A ("film" looks like "Alm"). */
+  font-variant-ligatures: none;
 }
 
 /* ── Pixel primitives ───────────────────────────────────────── */
