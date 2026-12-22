@@ -11,7 +11,7 @@ Each one has a default already built into the prototype, so nothing is blocked. 
 
 3. **Names I decoded from your message.** Confirm?
    - Krillion = krillion.io
-   - Noirillik = Noillirk (noillirk.com). It moves to crowdict.com by 31 Dec, so I'll switch the link then.
+   - Noirillik = Noillirk (noillirk.com). It moved to crowdict.com, and the card now links there.
    - Film Link = FilmLink (filmlink.io)
    - Puffer Party = Krillion's multiplayer party mode (krillion.io/party). Right now it's a link on the Krillion card, not its own card.
 4. **Starter lineup:** Krillion, Noillirk, FilmLink, Globle, Wiki Game Daily, Wordle, Connections, Strands. Add the Mini or others?
