@@ -348,6 +348,10 @@ function becomeNotMember(email: string | null) {
 
 type FlushResult = "ok" | "offline" | "error" | "signed-out" | "not-member" | "stale";
 
+// Compared by content: another tab's save may have replaced the objects while a request was under way.
+const sameOp = (a: OutboxItem, b: OutboxItem) => a === b || JSON.stringify(a.op) === JSON.stringify(b.op);
+const without = (item: OutboxItem) => outbox.filter((i) => !sameOp(i, item));
+
 async function flush(): Promise<FlushResult> {
   const at = epoch;
   let result: FlushResult = "ok";
@@ -362,10 +366,10 @@ async function flush(): Promise<FlushResult> {
     if (at !== epoch) return "stale";
     const verdict = classify(item.op, res);
     if (verdict === "ok") {
-      setOutbox(outbox.filter((i) => i !== item));
+      setOutbox(without(item));
     } else if (verdict === "drop") {
       drops = [...drops.slice(-19), { seq: ++dropSeq, message: errText(res) }];
-      setOutbox(outbox.filter((i) => i !== item));
+      setOutbox(without(item));
     } else if (verdict === "signed-out") {
       becomeSignedOut();
       return verdict;
@@ -376,7 +380,7 @@ async function flush(): Promise<FlushResult> {
       const tries = item.tries + 1;
       const nextAt = Date.now() + Math.min(60_000, 2_000 * 2 ** (tries - 1));
       // Back off this item; the retry timer (and focus/online/interval) will try again.
-      setOutbox(outbox.map((i) => (i === item ? { ...i, tries, nextAt } : i)));
+      setOutbox(outbox.map((i) => (sameOp(i, item) ? { ...i, tries, nextAt } : i)));
       result = res.status === 0 ? "offline" : "error";
       scheduleRetry();
       break;
@@ -601,9 +605,26 @@ function onStorage(e: StorageEvent) {
     emit();
     void syncNowInternal(true).then(finishHydration);
   } else if (theirs) {
-    // Same person: adopt only the device-local fields; synced data arrives via pulls.
-    state = { ...state, pending: cleanPending(saved.pending) };
-    emit();
+    // Same person: the saved copy is shared, so carry on from it. Keeping our own instead would erase the
+    // other tab's unsent changes the next time we save.
+    outbox = cleanOutbox(saved.outbox);
+    tombstones = cleanTombstones(saved.tombstones);
+    state = { ...state, pending: cleanPending(saved.pending), pendingOps: outbox.length };
+    if (cleanMe(saved.me)?.member && state.auth === "member") {
+      rev = typeof saved.rev === "number" ? saved.rev : null;
+      state = {
+        ...state,
+        players: cleanPlayers(saved.players),
+        records: cleanRecords(saved.records),
+        lineups: cleanLineups(saved.lineups),
+        members: cleanMembers(saved.members),
+      };
+      emit();
+    } else {
+      // Signed out, back in, or removed over there: ask the server where we stand.
+      emit();
+      void syncNowInternal(true);
+    }
   }
 }
 
